@@ -22,6 +22,12 @@ a.card:focus-visible{outline:3px solid #1f63b0;outline-offset:3px}
 .card h2{margin:0;font-size:23px}
 .card p{margin:0;color:var(--mut);font-size:15.5px}
 .go{margin-top:auto;padding-top:8px;font-weight:800}
+#conos{position:absolute;inset:0 auto auto 0;width:100%;pointer-events:none;z-index:0;overflow:hidden}
+#conos svg{position:absolute;overflow:visible;filter:drop-shadow(2px 3px 0 rgba(29,32,36,.18))}
+#conos .pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:var(--r) scale(0)}to{transform:var(--r) scale(1)}}
+@media (prefers-reduced-motion:reduce){#conos .pop{animation:none}}
+main{position:relative;z-index:1}
 body{overflow-x:hidden}
 .road{position:relative;width:100vw;margin:22px calc(50% - 50vw) 4px;height:clamp(150px,18vw,220px)}
 .road svg{display:block;width:100%;height:100%}
@@ -32,6 +38,7 @@ footer a{color:#1d2024}
 </style>
 </head>
 <body>
+<div id="conos" aria-hidden="true"></div>
 <main>
   <section class="hero">
     <h1>¿Este accidente dejará heridos?</h1>
@@ -151,6 +158,43 @@ footer a{color:#1d2024}
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(11); return; }
   let t0 = null;
   (function loop(now) { if (t0 === null) t0 = now; frame(((now - t0) / 1000) % T); requestAnimationFrame(loop); })(performance.now());
+})();
+</script>
+<script>
+/* Conos de tránsito al azar en el espacio amarillo libre */
+(() => {
+  const capa = document.getElementById('conos'), sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const xa = y => 22 - 14 * (y - 4) / 66, xb = y => 38 + 14 * (y - 4) / 66;
+  const franja = (y1, y2) => `${xa(y1)},${y1} ${xb(y1)},${y1} ${xb(y2)},${y2} ${xa(y2)},${y2}`;
+  const CONO = `<polygon points="22,4 38,4 52,70 8,70" fill="#ff7a1a" stroke="#1d2024" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="${franja(20, 29)}" fill="#f6f7f8"/><polygon points="${franja(44, 54)}" fill="#f6f7f8"/>
+    <polygon points="22,4 38,4 52,70 8,70" fill="none" stroke="#1d2024" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="2" y="68" width="56" height="9" rx="2.5" fill="#e8590c" stroke="#1d2024" stroke-width="2.2"/>`;
+  function poner() {
+    capa.innerHTML = '';
+    const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
+    capa.style.height = H + 'px';
+    const sy = scrollY, ocupado = [...document.querySelectorAll('.hero,.road,.card,footer')].map(e => {
+      const r = e.getBoundingClientRect(), m = e.classList.contains('road') || W < 700 ? 0 : 10;
+      return [r.left - m, r.top + sy - m, r.right + m, r.bottom + sy + m];
+    });
+    const puestos = [], meta = Math.min(34, Math.max(8, Math.round(W * H / 55000)));
+    for (let k = 0; k < meta * 40 && puestos.length < meta; k++) {
+      const w = 22 + Math.random() * (W < 700 ? 22 : 46), h = w * 78 / 60, x = -0.6 * w + Math.random() * (W + 0.2 * w), y = Math.random() * (H - h);
+      const caja = [x - 4, y - 4, x + w + 4, y + h + 4];
+      const choca = r => caja[0] < r[2] && caja[2] > r[0] && caja[1] < r[3] && caja[3] > r[1];
+      if (ocupado.some(choca) || puestos.some(choca) || caja[2] - 4 > W + 0.6 * w) continue;
+      puestos.push(caja);
+      const ang = (Math.random() * 70 - 35).toFixed(1), el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 60 78'); el.setAttribute('width', w.toFixed(0)); el.setAttribute('height', h.toFixed(0));
+      el.style.left = x.toFixed(0) + 'px'; el.style.top = y.toFixed(0) + 'px';
+      el.style.setProperty('--r', `rotate(${ang}deg)`); el.style.transform = `rotate(${ang}deg)`;
+      if (!sinMov) { el.classList.add('pop'); el.style.animationDelay = (0.2 + Math.random() * 2.2).toFixed(2) + 's'; }
+      el.innerHTML = CONO; capa.appendChild(el);
+    }
+  }
+  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(poner, 250); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(poner);
 })();
 </script>
 </body>
