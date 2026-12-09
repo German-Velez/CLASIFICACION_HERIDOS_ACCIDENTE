@@ -6,6 +6,7 @@ En función de los datos de un accidente determina la probabilidad de que exista
 - **Inicio:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/
 - **Simulador:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/simulador_hay_heridos.html
 - **Asistente de consultas:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/simulador_hay_heridos.html#asistente
+- **¿Qué variable objetivo predecir?:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/analisis_variables_objetivo.html
 - **Comparación de modelos (ML tradicional sin año):** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/pagina_heridos_ML_tradicional_sin_anio.html
 - **Infografía:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/Infografia_hay_heridos_pliego.html ([PDF](Infografia_hay_heridos_pliego.pdf))
 
@@ -16,6 +17,7 @@ En función de los datos de un accidente determina la probabilidad de que exista
 | `index.html` | Página de inicio con enlaces |
 | `simulador_hay_heridos.html` | Simulador interactivo con el Random Forest (80 árboles) embebido |
 | `agente.js` | Asistente de consultas en español, integrado al simulador |
+| `analisis_variables_objetivo.html` | Comparación de 9 variables objetivo candidatas |
 | `pagina_heridos_ML_tradicional_sin_anio.html` | Página de comparación de modelos de ML tradicional sin la variable año |
 | `Infografia_hay_heridos_pliego.html` / `.pdf` | Infografía del proyecto |
 | `Clasificacion_hay_heridos_pipeline.ipynb` | Notebook del pipeline del modelo |
