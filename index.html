@@ -22,6 +22,14 @@ a.card:focus-visible{outline:3px solid #1f63b0;outline-offset:3px}
 .card h2{margin:0;font-size:23px}
 .card p{margin:0;color:var(--mut);font-size:15.5px}
 .go{margin-top:auto;padding-top:8px;font-weight:800}
+body{overflow-x:hidden}
+.road{position:relative;width:100vw;margin:22px calc(50% - 50vw) 4px;height:clamp(150px,18vw,220px)}
+.road svg{display:block;width:100%;height:100%}
+.road .dash{animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.road .km{font:800 22px Overpass,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.road .dash{animation:none}}
+.grid{margin-top:8px!important}
 footer{margin-top:24px;font-size:14px;color:#1d2024}
 footer a{color:#1d2024}
 </style>
@@ -32,6 +40,26 @@ footer a{color:#1d2024}
     <h1>¿Este accidente dejará heridos?</h1>
     <p class="lead">Modelo de clasificación entrenado con 10.387 accidentes de las vías de la concesión del Oriente antioqueño (2021–2026). Con el lugar y la hora del accidente estima la probabilidad de que haya al menos un lesionado, como apoyo para programar el envío de la ambulancia.</p>
   </section>
+  <div class="road" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice">
+      <path d="M-80,150 C 240,60 480,60 720,120 S 1200,190 1520,90" fill="none" stroke="#1d2024" stroke-width="118"/>
+      <path d="M-80,150 C 240,60 480,60 720,120 S 1200,190 1520,90" fill="none" stroke="#ffffff" stroke-width="104"/>
+      <path d="M-80,150 C 240,60 480,60 720,120 S 1200,190 1520,90" fill="none" stroke="#3a3e44" stroke-width="94"/>
+      <path class="dash" d="M-80,150 C 240,60 480,60 720,120 S 1200,190 1520,90" fill="none" stroke="#ffc72c" stroke-width="6" stroke-dasharray="38 26"/>
+      <g id="amb">
+        <rect x="-26" y="-13" width="52" height="26" rx="5" fill="#fff" stroke="#1d2024" stroke-width="2.5"/>
+        <rect x="14" y="-11" width="10" height="22" rx="2" fill="#9cc3ea" stroke="#1d2024" stroke-width="1.5"/>
+        <rect x="-11" y="-3" width="14" height="6" fill="#d62718"/><rect x="-7" y="-7" width="6" height="14" fill="#d62718"/>
+        <rect x="-4" y="-16" width="8" height="4" rx="1.5" fill="#d62718"/>
+        <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path="M-80,150 C 240,60 480,60 720,120 S 1200,190 1520,90"/>
+      </g>
+      <g transform="translate(1150,18)">
+        <rect x="0" y="0" width="118" height="44" rx="6" fill="#ffc72c" stroke="#1d2024" stroke-width="3"/>
+        <text class="km" x="59" y="30" text-anchor="middle" fill="#1d2024">K0+000</text>
+        <rect x="55" y="44" width="8" height="30" fill="#1d2024"/>
+      </g>
+    </svg>
+  </div>
   <div class="grid">
     <a class="card" href="simulador_hay_heridos.html">
       <span class="tag">Interactivo</span>
@@ -66,5 +94,8 @@ footer a{color:#1d2024}
   </div>
   <footer>Curso de clasificación – EIA. Notebooks y datos en el <a href="https://github.com/German-Velez/CLASIFICACION_HERIDOS_ACCIDENTE">repositorio de GitHub</a>.</footer>
 </main>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const s = document.querySelector('.road svg'); s.pauseAnimations(); s.setCurrentTime(4); }
+</script>
 </body>
 </html>
