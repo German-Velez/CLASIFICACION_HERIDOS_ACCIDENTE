@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificación de heridos en accidentes viales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#1d2024,#ecebe6);--mut:light-dark(#585e66,#a7abb1);--card:light-dark(#fff,#1b1e21);--line:light-dark(#dddbd4,#363a40);--sign:#ffc72c}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Overpass,system-ui,sans-serif;background:var(--sign);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+.hero{background:var(--bg);border:3px solid #1d2024;border-radius:18px;padding:32px 28px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px}
+.lead{color:var(--mut);margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid #1d2024;border-radius:16px;padding:22px;transition:transform .12s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
+a.card:focus-visible{outline:3px solid #1f63b0;outline-offset:3px}
+.tag{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.card h2{margin:0;font-size:23px}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.go{margin-top:auto;padding-top:8px;font-weight:800}
+footer{margin-top:24px;font-size:14px;color:#1d2024}
+footer a{color:#1d2024}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>¿Este accidente dejará heridos?</h1>
+    <p class="lead">Modelo de clasificación entrenado con 10.387 accidentes de las vías de la concesión del Oriente antioqueño (2021–2026). Con el lugar y la hora del accidente estima la probabilidad de que haya al menos un lesionado, como apoyo para programar el envío de la ambulancia.</p>
+  </section>
+  <div class="grid">
+    <a class="card" href="simulador_hay_heridos.html">
+      <span class="tag">Interactivo</span>
+      <h2>Simulador</h2>
+      <p>Elija vía, sentido, abscisa, fecha y hora: el Random Forest calcula la probabilidad en su navegador.</p>
+      <span class="go">Abrir el simulador →</span>
+    </a>
+    <a class="card" href="simulador_hay_heridos.html#asistente">
+      <span class="tag">Asistente</span>
+      <h2>Pregúntele al modelo</h2>
+      <p>Escriba en español, por ejemplo "Palmas k12+300 a las 3 a. m. el sábado" o "¿qué umbral usar?".</p>
+      <span class="go">Abrir el asistente →</span>
+    </a>
+    <a class="card" href="Infografia_hay_heridos_pliego.html">
+      <span class="tag">Resumen visual</span>
+      <h2>Infografía</h2>
+      <p>Los hallazgos del proyecto en un pliego: datos, modelo, umbral y conclusiones.</p>
+      <span class="go">Ver la infografía →</span>
+    </a>
+    <a class="card" href="Infografia_hay_heridos_pliego.pdf">
+      <span class="tag">PDF</span>
+      <h2>Infografía para imprimir</h2>
+      <p>La misma infografía en PDF, lista para descargar o imprimir.</p>
+      <span class="go">Descargar PDF →</span>
+    </a>
+  </div>
+  <footer>Curso de clasificación – EIA. Notebooks y datos en el <a href="https://github.com/German-Velez/CLASIFICACION_HERIDOS_ACCIDENTE">repositorio de GitHub</a>.</footer>
+</main>
+</body>
+</html>
