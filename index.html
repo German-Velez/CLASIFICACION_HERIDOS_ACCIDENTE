@@ -25,10 +25,7 @@ a.card:focus-visible{outline:3px solid #1f63b0;outline-offset:3px}
 body{overflow-x:hidden}
 .road{position:relative;width:100vw;margin:22px calc(50% - 50vw) 4px;height:clamp(150px,18vw,220px)}
 .road svg{display:block;width:100%;height:100%}
-.road .dash{animation:flow 2.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-64}}
 .road .km{font:800 22px Overpass,system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){.road .dash{animation:none}}
 .grid{margin-top:8px!important}
 footer{margin-top:24px;font-size:14px;color:#1d2024}
 footer a{color:#1d2024}
