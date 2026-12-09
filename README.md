@@ -8,7 +8,7 @@ En función de los datos de un accidente determina la probabilidad de que exista
 - **Asistente de consultas:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/simulador_hay_heridos.html#asistente
 - **¿Qué variable objetivo predecir?:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/analisis_variables_objetivo.html
 - **Comparación de modelos (ML tradicional sin año):** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/pagina_heridos_ML_tradicional_sin_anio.html
-- **Infografía:** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/Infografia_hay_heridos_pliego.html ([PDF](Infografia_hay_heridos_pliego.pdf))
+- **Infografía (PDF):** https://german-velez.github.io/CLASIFICACION_HERIDOS_ACCIDENTE/Infografia_hay_heridos_pliego.pdf
 
 ## Contenido
 
