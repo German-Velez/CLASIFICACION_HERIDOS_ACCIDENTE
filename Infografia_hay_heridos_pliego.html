@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2646">
+<title>Infografía heridos viales</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=block">
+<style>
+/* VOICE technical poster for engineers: neutral, exact, figures with units
+   IDEA a highway: the pipeline is a road with kilometre posts K0+000 … K7+000
+   PICTURE cartoon road scene in the Antioquian hills (car, motorbike, ambulance, km post) + one cartoon icon per stage
+   COLOUR warning-sign yellow header, asphalt ink, ambulance red (con heridos), green (sin heridos), service blue (secondary metric)
+   TYPE Overpass 800 / 400
+   LAYOUT 700x1000 mm portrait: header+KPIs, scene band, 2x4 stages along a central road, results row of 4 panels, dark conclusions band */
+@page{size:700mm 1000mm;margin:0}
+:root{--ink:#1d2024;--mut:#50565e;--sign:#ffc72c;--red:#d62718;--green:#1e8a3e;--blue:#1f63b0;--grey:#b3b7bc;--panel:#f2f1ec;--line:#d6d3cb}
+*{box-sizing:border-box;margin:0}
+html,body{width:2646px;height:3780px;background:#fff}
+body{font:30px/1.38 Overpass,"Segoe UI",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.page{width:2646px;height:3780px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+h1{font-size:104px;line-height:1.02;letter-spacing:-.025em;font-weight:800}
+h2{font-size:68px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+h3{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h4{font-size:34px;line-height:1.15;font-weight:800}
+b{font-weight:800}
+.mono{font-variant-numeric:tabular-nums}
+.head{background:var(--sign);padding:66px 120px 38px}
+.sub{font-size:36px;line-height:1.3;margin-top:20px;max-width:2300px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;border-top:8px solid var(--ink)}
+.kpis div{padding:20px 30px 0 0}
+.kpis b{display:block;font-size:84px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpis span{display:block;font-size:27px;margin-top:6px;max-width:440px}
+.scene{height:300px;flex:none;display:block;width:2646px}
+.sec{padding:38px 120px 0}
+.sec .lead{font-size:32px;color:var(--mut);margin-top:10px;max-width:2200px}
+.proc{background:var(--panel);padding-bottom:20px}
+.prow{margin-top:14px}
+.rband{display:block;width:100%;height:86px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:-8px}
+.card{background:#fff;border:5px solid var(--ink);border-radius:22px;padding:20px 22px 18px;display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:18px;align-content:start;position:relative;box-shadow:8px 8px 0 rgba(29,32,36,.14)}
+.card>div{display:contents}
+.card svg.ic{width:118px;height:118px;grid-row:1/3;grid-column:1}
+.card .tag{grid-column:2;justify-self:start;align-self:end}
+.card h3{grid-column:2;font-size:35px;align-self:start}
+.card ul,.card .mini{grid-column:1/-1}
+.tag{display:inline-block;font-size:25px;font-weight:800;border:4px solid var(--ink);border-radius:8px;padding:2px 12px 0;background:#fff;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card ul{padding-left:26px;margin-top:12px}
+.card li{font-size:24px;line-height:1.28;margin-bottom:4px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:#efeee9;padding:0 6px;border-radius:5px}
+.mini{margin-top:14px}
+.res{padding-bottom:34px}
+.panels{display:grid;grid-template-columns:1.3fr 1fr 1.35fr 1fr;gap:50px;margin-top:22px}
+.panel h4{margin-bottom:6px}
+.panel .note{font-size:25px;color:var(--mut);line-height:1.3;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:25px;margin-top:8px}
+th,td{padding:7px 6px;border-bottom:2px solid var(--line);text-align:left}
+th{font-size:24px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.mono{white-space:nowrap}
+tr.win td{font-weight:800}
+tr.ref td{color:var(--mut)}
+.aucb{display:inline-block;height:16px;background:var(--ink);border-radius:3px;margin-right:10px;vertical-align:0}
+tr.win .aucb{background:var(--red)}
+svg text{font-family:Overpass,"Segoe UI",sans-serif;fill:var(--ink)}
+.cms{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:24px;align-items:center}
+.cm .c{border-radius:8px;padding:6px 8px;text-align:center;font-weight:800;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.cm .c small{display:block;font-size:20px;font-weight:600}
+.cm .h{font-size:21px;color:var(--mut);text-align:center;line-height:1.15}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:24px;color:var(--mut);margin-top:8px}
+.key i{display:inline-block;width:30px;height:8px;border-radius:2px;margin-right:8px;vertical-align:5px}
+.foot{background:var(--ink);color:#fff;padding:34px 120px 30px;flex:1;display:flex;flex-direction:column}
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:70px}
+.concl h3{color:var(--sign);margin-bottom:8px;font-size:38px}
+.concl li{font-size:25.5px;line-height:1.3;margin-bottom:6px}
+.concl ul{padding-left:30px}
+.credit{margin-top:auto;padding-top:18px;border-top:3px solid #4a4f56;font-size:25px;color:#c9ccd0;display:flex;justify-content:space-between;gap:40px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="head">
+<h1>Accidentes viales con heridos: clasificación<br>binaria con variables de lugar y tiempo</h1>
+<p class="sub">Predicción de la presencia de al menos un lesionado en accidentes de la concesión vial del Oriente antioqueño (oct-2021 a jul-2026), mediante Random Forest con balanceo de clases y selección de umbral por validación cruzada.</p>
+<div class="kpis">
+<div><b>10.387</b><span>registros analizados, de 10.408 en la fuente</span></div>
+<div><b>75,3 %</b><span>de los accidentes con al menos un lesionado (clase positiva)</span></div>
+<div><b>48</b><span>columnas de entrada tras la codificación One-Hot; sin año ni tipo</span></div>
+<div><b>0,640</b><span>ROC-AUC en prueba del mejor modelo; 0,500 equivale al azar</span></div>
+<div><b>89,0 %</b><span>recall en prueba con el umbral de 0,39; especificidad de 26,3 %</span></div>
+</div>
+</header>
+
+<svg class="scene" viewBox="0 0 2646 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe2f2"/><stop offset="1" stop-color="#eaf6fb"/></linearGradient>
+<g id="pine"><path d="M0 0 L-38 70 L-18 70 L-50 130 L-24 130 L-58 196 L58 196 L24 130 L50 130 L18 70 L38 70 Z" fill="#2f6b3f" stroke="#1d2024" stroke-width="6" stroke-linejoin="round"/><rect x="-9" y="196" width="18" height="30" fill="#6b4a2f" stroke="#1d2024" stroke-width="6"/><path d="M0 8 L-30 66 L-10 66 L-40 124" fill="none" stroke="#5f9e5d" stroke-width="6" stroke-linecap="round"/></g>
+<g id="tree"><rect x="-10" y="40" width="20" height="70" fill="#6b4a2f" stroke="#1d2024" stroke-width="6"/><circle r="62" fill="#4f8f4a" stroke="#1d2024" stroke-width="6"/><path d="M-40 -20 A45 45 0 0 1 10 -50" fill="none" stroke="#7fbf6a" stroke-width="10" stroke-linecap="round"/></g>
+<g id="wheel"><circle r="34" fill="#1d2024"/><circle r="15" fill="#d9dadc" stroke="#1d2024" stroke-width="5"/></g>
+</defs>
+<rect width="2646" height="430" fill="url(#sky)"/>
+<g fill="#fff" opacity=".9"><path d="M300 90 a40 40 0 0 1 70 -20 a50 50 0 0 1 90 10 a35 35 0 0 1 10 60 h-170 a35 35 0 0 1 0 -50z"/><path d="M1650 60 a35 35 0 0 1 60 -15 a45 45 0 0 1 80 10 a30 30 0 0 1 5 50 h-150 a30 30 0 0 1 5 -45z"/><path d="M2250 120 a30 30 0 0 1 55 -12 a40 40 0 0 1 70 10 a28 28 0 0 1 4 44 h-130 a28 28 0 0 1 1 -42z"/></g>
+<path d="M0 230 C200 120 380 150 560 190 C760 110 960 130 1150 185 C1380 90 1600 120 1820 175 C2050 100 2300 120 2646 170 V430 H0Z" fill="#b5d79c"/>
+<path d="M0 285 C260 190 520 230 760 255 C1000 190 1260 220 1500 250 C1760 180 2040 230 2300 240 C2450 215 2560 220 2646 230 V430 H0Z" fill="#86b96c" stroke="#1d2024" stroke-width="6"/>
+<use href="#pine" transform="translate(420 140) scale(.75)"/>
+<use href="#pine" transform="translate(560 150) scale(.68)"/>
+<use href="#tree" x="1880" y="208"/>
+<use href="#pine" transform="translate(2080 140) scale(.75)"/>
+<use href="#tree" x="2200" y="200"/>
+<use href="#pine" transform="translate(1350 146) scale(.72)"/>
+<!-- guardrail -->
+<g stroke="#1d2024" stroke-width="6">
+<rect x="0" y="286" width="2646" height="16" fill="#d9dadc"/>
+<g fill="#9ea3a9"><rect x="80" y="286" width="14" height="44"/><rect x="380" y="286" width="14" height="44"/><rect x="680" y="286" width="14" height="44"/><rect x="980" y="286" width="14" height="44"/><rect x="1280" y="286" width="14" height="44"/><rect x="1580" y="286" width="14" height="44"/><rect x="1880" y="286" width="14" height="44"/><rect x="2180" y="286" width="14" height="44"/><rect x="2480" y="286" width="14" height="44"/></g>
+</g>
+<!-- road -->
+<rect x="-10" y="322" width="2666" height="118" fill="#3a3e44" stroke="#1d2024" stroke-width="6"/>
+<rect x="0" y="332" width="2646" height="6" fill="#fff"/>
+<g fill="#ffc72c"><rect x="40" y="378" width="120" height="10" rx="3"/><rect x="300" y="378" width="120" height="10" rx="3"/><rect x="560" y="378" width="120" height="10" rx="3"/><rect x="820" y="378" width="120" height="10" rx="3"/><rect x="1080" y="378" width="120" height="10" rx="3"/><rect x="1340" y="378" width="120" height="10" rx="3"/><rect x="1600" y="378" width="120" height="10" rx="3"/><rect x="1860" y="378" width="120" height="10" rx="3"/><rect x="2120" y="378" width="120" height="10" rx="3"/><rect x="2380" y="378" width="120" height="10" rx="3"/></g>
+<!-- km post -->
+<g transform="translate(200 172)" stroke="#1d2024" stroke-width="6" stroke-linejoin="round">
+<rect x="0" y="0" width="96" height="160" rx="12" fill="#fff"/><rect x="0" y="0" width="96" height="34" rx="12" fill="#1e8a3e"/>
+<text x="48" y="80" text-anchor="middle" font-size="34" font-weight="800" stroke="none">K30</text><text x="48" y="118" text-anchor="middle" font-size="28" font-weight="800" stroke="none">+000</text>
+</g>
+<!-- warning sign -->
+<g transform="translate(2440 200) scale(.62)" stroke="#1d2024" stroke-width="7" stroke-linejoin="round">
+<rect x="-8" y="70" width="16" height="140" fill="#9ea3a9"/>
+<rect x="-62" y="-62" width="124" height="124" rx="12" fill="#ffc72c" transform="rotate(45)"/>
+<path d="M-22 40 V0 C-22 -22 22 -22 22 0 V8" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M6 2 L22 18 L38 2" fill="none" stroke-width="10" stroke-linecap="round"/>
+</g>
+<!-- car -->
+<g transform="translate(560 268)" stroke="#1d2024" stroke-width="6" stroke-linejoin="round">
+<ellipse cx="196" cy="150" rx="190" ry="12" fill="#1d2024" opacity=".25" stroke="none"/>
+<path d="M18 116 V84 Q22 64 58 60 L112 54 L152 22 Q162 14 182 14 H272 Q292 14 304 28 L334 60 L362 66 Q376 70 376 90 V116 Z" fill="#d62718"/>
+<path d="M164 28 H278 L300 58 H134 Z" fill="#bfe2f2"/><path d="M226 28 V58" fill="none"/>
+<path d="M30 90 H370" fill="none" stroke="#a51d12" stroke-width="5"/>
+<rect x="352" y="74" width="20" height="12" rx="3" fill="#ffe9a6" stroke-width="4"/>
+<use href="#wheel" x="96" y="118"/><use href="#wheel" x="300" y="118"/>
+</g>
+<!-- motorcycle -->
+<g transform="translate(1120 208)" stroke="#1d2024" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="130" cy="214" rx="120" ry="10" fill="#1d2024" opacity=".25" stroke="none"/>
+<use href="#wheel" x="46" y="176"/><use href="#wheel" x="214" y="176"/>
+<path d="M46 176 L104 132 H168 L214 176" fill="none" stroke-width="10"/>
+<path d="M92 120 Q100 96 140 98 L176 104 Q186 118 168 132 H104 Z" fill="#1f63b0"/>
+<path d="M174 104 L196 72" fill="none" stroke-width="9"/><path d="M186 70 H212" fill="none" stroke-width="9"/>
+<path d="M118 104 L132 54" fill="none" stroke="#1d2024" stroke-width="30"/><path d="M118 104 L132 54" fill="none" stroke="#2c7a4b" stroke-width="18"/>
+<path d="M134 62 L190 76" fill="none" stroke="#1d2024" stroke-width="24"/><path d="M134 62 L190 76" fill="none" stroke="#2c7a4b" stroke-width="12"/>
+<path d="M118 106 L148 146" fill="none" stroke="#1d2024" stroke-width="26"/><path d="M118 106 L148 146" fill="none" stroke="#3a3e44" stroke-width="14"/>
+<circle cx="140" cy="34" r="28" fill="#ffc72c"/><path d="M146 22 H168 Q172 36 160 44 H146 Z" fill="#bfe2f2" stroke-width="5"/>
+</g>
+<!-- ambulance -->
+<g transform="translate(1540 190)" stroke="#1d2024" stroke-width="6" stroke-linejoin="round">
+<ellipse cx="240" cy="226" rx="236" ry="12" fill="#1d2024" opacity=".25" stroke="none"/>
+<rect x="0" y="34" width="320" height="160" rx="14" fill="#fff"/>
+<path d="M320 82 H398 Q418 82 430 100 L470 150 V194 H320 Z" fill="#fff"/>
+<path d="M336 96 H396 L436 146 H336 Z" fill="#bfe2f2"/>
+<rect x="0" y="152" width="470" height="20" fill="#d62718" stroke-width="5"/>
+<path d="M140 64 H180 V92 H208 V132 H180 V140 H140 V132 H112 V92 H140 Z" fill="#d62718" stroke-width="5" transform="translate(0 -6)"/>
+<rect x="60" y="14" width="64" height="22" rx="5" fill="#d62718"/><rect x="124" y="14" width="64" height="22" rx="5" fill="#1f63b0"/>
+<path d="M92 4 V-14 M156 4 V-14 M70 8 L56 -6 M178 8 L192 -6" stroke="#d62718" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<use href="#wheel" x="96" y="198"/><use href="#wheel" x="388" y="198"/>
+</g>
+</svg>
+
+<section class="sec proc">
+<h2>Proceso: del registro del accidente a la decisión</h2>
+<p class="lead">Cada etapa se identifica con una abscisa, como los postes kilométricos de la vía. Flujo replicado del notebook <code>Clasificacion_hay_heridos_pipeline.ipynb</code>.</p>
+<div class="prow"><svg class="rband"></svg><div class="cards">
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 64 V178 A62 22 0 0 0 152 178 V64" fill="#5b9bd5"/><path d="M120 70 V184" stroke="none"/><path d="M118 74 V190 A62 22 0 0 0 152 178 V64 Z" fill="#1f63b0" stroke="none" opacity=".35"/>
+<ellipse cx="90" cy="64" rx="62" ry="22" fill="#a9cdee"/>
+<path d="M28 102 A62 22 0 0 0 152 102 M28 140 A62 22 0 0 0 152 140" fill="none"/>
+<rect x="120" y="96" width="96" height="124" rx="10" fill="#fff"/><path d="M190 96 V120 H216" fill="#e9e7e1"/>
+<path d="M136 138 H200 M136 160 H200 M136 182 H200 M158 128 V200" fill="none" stroke-width="5"/>
+</g></svg>
+<div><span class="tag">K0+000</span><h3>Adquisición y depuración</h3>
+<ul><li><code>accidentes_historico.csv</code>: 10.408 registros × 12 atributos.</li>
+<li>Duplicados: 0 (sin contar <code>id</code> y <code>codigo</code>).</li>
+<li>Coordenadas nulas: 21, todas de "Fuera de la concesión"; esos registros se excluyen.</li>
+<li><code>sentido</code> nulo: 41, imputado con la categoría "Sin dato". Resultado: <b>n = 10.387</b>.</li></ul></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M88 78 V58 Q88 48 98 48 H142 Q152 48 152 58 V78" fill="none"/>
+<rect x="30" y="78" width="180" height="128" rx="18" fill="#fff"/><path d="M30 120 H210" fill="none" stroke-width="5"/>
+<path d="M104 100 H136 V128 H164 V160 H136 V188 H104 V160 H76 V128 H104 Z" fill="#d62718" stroke-width="6"/>
+<circle cx="200" cy="58" r="30" fill="#d62718"/><text x="200" y="71" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" stroke="none">1</text>
+<circle cx="40" cy="212" r="26" fill="#1e8a3e"/><text x="40" y="224" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="none">0</text>
+</g></svg>
+<div><span class="tag">K1+000</span><h3>Variable objetivo</h3>
+<ul><li><code>hay_heridos = 1</code> si <code>lesionados &gt; 0</code>; 0 en otro caso.</li>
+<li>Clase 1: 7.823 (75,3 %). Clase 0: 2.564 (24,7 %). Desbalance de 3:1.</li>
+<li>Los accidentes con víctimas fatales pero sin lesionados se asignan a la clase 0 (criterio configurable).</li></ul>
+<div class="mini" id="mClases"></div></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 40 L66 22 M146 22 L170 40" fill="none" stroke-width="12"/>
+<circle cx="106" cy="104" r="68" fill="#fff"/><path d="M106 104 V62 M106 104 L136 120" fill="none" stroke-width="9"/><circle cx="106" cy="104" r="7" fill="#1d2024"/>
+<path d="M66 188 L50 210 M146 188 L162 210" fill="none" stroke-width="10"/>
+<path d="M182 228 C160 196 140 178 140 152 A42 42 0 0 1 224 152 C224 178 204 196 182 228 Z" fill="#d62718"/><circle cx="182" cy="150" r="15" fill="#fff"/>
+</g></svg>
+<div><span class="tag">K2+000</span><h3>Ingeniería de variables</h3>
+<ul><li>Tiempo: <code>hora_num</code>, <code>sen(2πh/24)</code>, <code>cos(2πh/24)</code>, <code>dia_semana</code>, <code>mes</code>, <code>fin_de_semana</code>, <code>noche</code> (18 a 6 h).</li>
+<li>Lugar: <code>via</code>, <code>sentido</code>, <code>abscisa</code>, <code>latitud</code>, <code>longitud</code>.</li>
+<li>Excluidas: <code>tipo</code> (fuga de información: "Colisión solo latas" implica 0 heridos), <code>lesionados</code>, <code>victimas_fatales</code>, <code>id</code>, <code>codigo</code> y el año.</li></ul></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 214 H220" fill="none"/>
+<rect x="30" y="150" width="30" height="64" fill="#1f63b0"/><rect x="68" y="110" width="30" height="104" fill="#b3b7bc"/><rect x="106" y="126" width="30" height="88" fill="#b3b7bc"/><rect x="144" y="96" width="30" height="118" fill="#b3b7bc"/>
+<circle cx="140" cy="92" r="54" fill="#fff" fill-opacity=".55"/><path d="M178 130 L222 174" fill="none" stroke-width="20"/><path d="M178 130 L222 174" fill="none" stroke="#ffc72c" stroke-width="8"/>
+<path d="M112 70 A34 34 0 0 1 150 58" fill="none" stroke="#fff" stroke-width="8"/>
+</g></svg>
+<div><span class="tag">K3+000</span><h3>Análisis exploratorio</h3>
+<ul><li>% con heridos: 46–58 % entre 0 y 4 h; 72–83 % entre 5 y 21 h.</li>
+<li>Correlación lineal con el objetivo: |r| ≤ 0,07 en todas las variables.</li>
+<li>Outliers en <code>longitud</code>: 21 (IQR) y 35 (|z| &gt; 3), todos de El Santuario – Caño Alegre. Son observaciones válidas y no se tratan.</li>
+<li>|asimetría| &lt; 1 y curtosis entre −1,22 y −0,29: no se transforman.</li></ul>
+<div class="mini" id="mHoras"></div></div>
+</div>
+</div></div>
+<div class="prow"><svg class="rband"></svg><div class="cards">
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="6" stroke-linejoin="round">
+<g id="grid01"></g>
+<circle cx="168" cy="160" r="58" fill="#ffc72c"/><path d="M168 160 L168 102 A58 58 0 0 1 223.2 142.1 Z" fill="#d62718"/>
+<text x="168" y="196" text-anchor="middle" font-size="26" font-weight="800" stroke="none">80/20</text>
+</g></svg>
+<div><span class="tag">K4+000</span><h3>Codificación y partición</h3>
+<ul><li>One-Hot Encoding de <code>via</code>, <code>sentido</code> y <code>dia_semana</code>: 12 variables pasan a 48 columnas.</li>
+<li><code>train_test_split(test_size=0.20, stratify=y, random_state=42)</code>.</li>
+<li>Entrenamiento: 8.309. Prueba: 2.078. Proporción de clase 1 de 0,753 en ambos.</li></ul>
+<div class="mini" id="mPart"></div></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M80 222 H160 L144 196 H96 Z" fill="#9ea3a9"/><path d="M120 196 V54" fill="none" stroke-width="10"/><circle cx="120" cy="48" r="12" fill="#ffc72c"/>
+<path d="M36 72 H204" fill="none" stroke-width="10"/>
+<path d="M50 72 L24 140 M50 72 L76 140 M190 72 L164 140 M190 72 L216 140" fill="none" stroke-width="4"/>
+<path d="M16 140 H84 A34 18 0 0 1 16 140 Z" fill="#fff"/><path d="M156 140 H224 A34 18 0 0 1 156 140 Z" fill="#fff"/>
+<rect x="28" y="110" width="26" height="28" rx="4" fill="#1e8a3e" stroke-width="5"/><rect x="54" y="110" width="26" height="28" rx="4" fill="#1e8a3e" stroke-width="5"/><rect x="41" y="84" width="26" height="26" rx="4" fill="#1e8a3e" stroke-width="5"/>
+<rect x="168" y="110" width="26" height="28" rx="4" fill="#d62718" stroke-width="5"/><rect x="194" y="110" width="26" height="28" rx="4" fill="#d62718" stroke-width="5"/><rect x="181" y="84" width="26" height="26" rx="4" fill="#d62718" stroke-width="5"/>
+</g></svg>
+<div><span class="tag">K5+000</span><h3>Escalamiento y balanceo</h3>
+<ul><li><code>StandardScaler</code> ajustado solo con el entrenamiento.</li>
+<li>Cuatro variantes evaluadas. Se selecciona <code>SMOTE</code> (clase 0 → 3.000) + <code>RandomUnderSampler</code> (clase 1 → 3.000), aplicados solo al entrenamiento.</li></ul>
+<div class="mini" id="mBal"></div></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M14 222 H226" fill="none"/>
+<rect x="50" y="160" width="16" height="62" fill="#6b4a2f"/><circle cx="58" cy="132" r="44" fill="#4f8f4a"/>
+<rect x="174" y="166" width="16" height="56" fill="#6b4a2f"/><circle cx="182" cy="142" r="38" fill="#2f6b3f"/>
+<rect x="112" y="140" width="18" height="82" fill="#6b4a2f"/><circle cx="121" cy="98" r="56" fill="#5f9e5d"/>
+<circle cx="58" cy="132" r="13" fill="#d62718" stroke-width="5"/><circle cx="121" cy="92" r="13" fill="#d62718" stroke-width="5"/><circle cx="182" cy="140" r="13" fill="#1e8a3e" stroke-width="5"/>
+<path d="M96 70 A30 30 0 0 1 126 52" fill="none" stroke="#a6d68f" stroke-width="8"/>
+</g></svg>
+<div><span class="tag">K6+000</span><h3>Modelado: 5 experimentos</h3>
+<ul><li><code>LogisticRegression</code>, <code>KNeighborsClassifier</code> (k = 5), <code>DecisionTreeClassifier</code> (sin poda: profundidad 32, 1.496 hojas), <code>RandomForestClassifier</code> (100 árboles) y <code>RandomForestClassifier</code> (300 árboles, <code>min_samples_leaf=5</code>).</li>
+<li>Selección por ROC-AUC en prueba. Recall y especificidad como métricas operativas.</li>
+<li>Referencia: clasificador constante "hay heridos".</li></ul></div>
+</div>
+<div class="card">
+<svg class="ic" viewBox="0 0 240 240"><g stroke="#1d2024" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 168 A98 98 0 0 1 218 168 Z" fill="#fff"/>
+<path d="M40 168 A80 80 0 0 1 90.5 93.6" fill="none" stroke="#1e8a3e" stroke-width="26" stroke-linecap="butt"/>
+<path d="M90.5 93.6 A80 80 0 0 1 200 168" fill="none" stroke="#d62718" stroke-width="26" stroke-linecap="butt"/>
+<path d="M22 168 A98 98 0 0 1 218 168" fill="none"/>
+<path d="M84 80 L96 106" fill="none" stroke="#1d2024" stroke-width="10"/>
+<path d="M120 168 L160 102" fill="none" stroke-width="10"/><circle cx="120" cy="168" r="14" fill="#ffc72c"/>
+<rect x="60" y="188" width="120" height="40" rx="10" fill="#1d2024"/><text x="120" y="217" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="none">t* = 0,39</text>
+</g></svg>
+<div><span class="tag">K7+000</span><h3>Umbral de decisión</h3>
+<ul><li>Probabilidades fuera de muestra con <code>cross_val_predict</code> y <code>StratifiedKFold(5)</code>, con balanceo dentro de cada fold (<code>imblearn.Pipeline</code>).</li>
+<li>Criterio: el umbral máximo con recall ≥ 0,90. Resultado: <b>t* = 0,39</b> (validación cruzada: recall 0,904, especificidad 0,226).</li>
+<li>Verificación única en prueba: recall 0,890 y especificidad 0,263.</li></ul></div>
+</div>
+</div></div>
+</section>
+
+<section class="sec res">
+<h2>Resultados en el conjunto de prueba (n = 2.078)</h2>
+<div class="panels">
+<div class="panel">
+<h4>Desempeño por modelo, umbral 0,5</h4>
+<table id="tab"><thead><tr><th>Modelo</th><th>ROC-AUC</th><th class="r">Recall</th><th class="r">Especif.</th><th class="r">Accuracy</th></tr></thead><tbody></tbody></table>
+<p class="note">La referencia constante tiene la mayor accuracy (0,753) con especificidad 0: es la paradoja de la exactitud. La selección se hizo por ROC-AUC.</p>
+</div>
+<div class="panel">
+<h4>Curvas ROC</h4>
+<svg id="roc" width="480" height="420"></svg>
+<div class="key" id="rocKey"></div>
+</div>
+<div class="panel">
+<h4>Umbral: recall vs. especificidad</h4>
+<svg id="thr" width="650" height="270"></svg>
+<div class="key"><span><i style="background:var(--red)"></i>Recall</span><span><i style="background:var(--blue)"></i>Especificidad</span><span>- - - recall objetivo 0,90</span><span>RF (hoja ≥ 5), validación cruzada</span></div>
+<div class="cms" id="cms"></div>
+</div>
+<div class="panel">
+<h4>Importancia de variables</h4>
+<svg id="imp" width="480" height="420"></svg>
+<p class="note">Hora (3 columnas) suma 0,379 y ubicación (3 columnas) 0,353. Importancia por impureza del RF (hoja ≥ 5); favorece a las variables continuas.</p>
+</div>
+</div>
+</section>
+
+<footer class="foot">
+<div class="concl">
+<div><h3>Conclusiones</h3><ul>
+<li>Con variables de lugar y tiempo, la capacidad de discriminación es limitada: ROC-AUC = 0,640, es decir, 0,14 por encima del azar.</li>
+<li>La señal dominante es la hora del día; de madrugada (0 a 4 h) la proporción de heridos cae al 46–58 %. Le sigue la ubicación.</li>
+<li>Con t* = 0,39 frente a t = 0,5, los falsos negativos bajan de 497 a 172 y los falsos positivos suben de 257 a 378.</li></ul></div>
+<div><h3>Limitaciones</h3><ul>
+<li>La partición aleatoria mezcla años en entrenamiento y prueba; no simula el uso del modelo hacia el futuro.</li>
+<li>SMOTE sobre columnas One-Hot genera valores fraccionarios en variables categóricas.</li>
+<li>No hay variables del vehículo ni del actor vial (motociclista o peatón) disponibles en el momento del reporte.</li></ul></div>
+<div><h3>Trabajo futuro</h3><ul>
+<li>Validación temporal: entrenar con 2021–2024 y probar con 2025–2026.</li>
+<li>Usar <code style="background:#33373d;color:#fff">SMOTENC</code> para las variables categóricas y calibrar las probabilidades.</li>
+<li>Incorporar variables del reporte inicial: tipo de vehículo, presencia de motocicleta o peatón.</li></ul></div>
+</div>
+<div class="credit"><span>Curso Modelos de Clasificación · Universidad EIA · Diciembre de 2026</span><span>Datos: accidentes_historico.csv, concesión vial del Oriente antioqueño · Python 3 · pandas 3.1 · scikit-learn 1.9.1 · imbalanced-learn 0.14.2</span></div>
+</footer>
+</div>
+
+<script>window.D={"horas": [[0, 0.5671, 164], [1, 0.5814, 172], [2, 0.5035, 141], [3, 0.5085, 118], [4, 0.457, 151], [5, 0.7637, 402], [6, 0.7736, 689], [7, 0.8071, 736], [8, 0.7892, 536], [9, 0.7743, 412], [10, 0.737, 441], [11, 0.7209, 430], [12, 0.7429, 459], [13, 0.7486, 537], [14, 0.7265, 596], [15, 0.7562, 607], [16, 0.8003, 646], [17, 0.8258, 792], [18, 0.8043, 598], [19, 0.8153, 536], [20, 0.7753, 396], [21, 0.7727, 352], [22, 0.6992, 266], [23, 0.619, 210]], "metricas": {"Logistic Regression": {"Accuracy": 0.5582, "Precision": 0.8061, "Recall": 0.5444, "Specificity": 0.6004, "F1-Score": 0.6499, "ROC-AUC": 0.5958}, "KNeighbors Classifier": {"Accuracy": 0.5727, "Precision": 0.7857, "Recall": 0.5949, "Specificity": 0.5049, "F1-Score": 0.6771, "ROC-AUC": 0.5822}, "Decision Tree": {"Accuracy": 0.5703, "Precision": 0.7814, "Recall": 0.5962, "Specificity": 0.4912, "F1-Score": 0.6763, "ROC-AUC": 0.5437}, "Random Forest": {"Accuracy": 0.6314, "Precision": 0.7979, "Recall": 0.6837, "Specificity": 0.4717, "F1-Score": 0.7364, "ROC-AUC": 0.6262}, "Random Forest (min_samples_leaf=5)": {"Accuracy": 0.6372, "Precision": 0.806, "Recall": 0.6824, "Specificity": 0.499, "F1-Score": 0.7391, "ROC-AUC": 0.6404}, "Referencia: siempre \"hay heridos\"": {"Accuracy": 0.7531, "Precision": 0.7531, "Recall": 1.0, "Specificity": 0.0, "F1-Score": 0.8592, "ROC-AUC": 0.5}}, "roc": {"Logistic Regression": [[0.0, 0.0], [0.0039, 0.007], [0.0117, 0.0115], [0.0195, 0.0249], [0.0292, 0.0294], [0.0351, 0.0377], [0.0409, 0.0684], [0.0468, 0.0735], [0.0565, 0.0824], [0.0624, 0.0856], [0.0702, 0.0965], [0.0819, 0.1029], [0.0936, 0.108], [0.0994, 0.1195], [0.1072, 0.1297], [0.115, 0.1399], [0.1209, 0.1463], [0.1267, 0.154], [0.1326, 0.1655], [0.1423, 0.1764], [0.1481, 0.1994], [0.154, 0.2051], [0.1598, 0.2115], [0.1657, 0.2307], [0.1754, 0.2332], [0.1832, 0.2505], [0.193, 0.2658], [0.2066, 0.2767], [0.2164, 0.2875], [0.2242, 0.3061], [0.232, 0.3335], [0.2378, 0.3412], [0.2437, 0.3457], [0.2495, 0.3585], [0.2593, 0.3693], [0.2651, 0.3802], [0.271, 0.3859], [0.2768, 0.393], [0.2865, 0.4013], [0.2924, 0.4045], [0.2982, 0.4166], [0.308, 0.4275], [0.3138, 0.4358], [0.3197, 0.4454], [0.3314, 0.4511], [0.3392, 0.4588], [0.3489, 0.4658], [0.3548, 0.4812], [0.3606, 0.4901], [0.3782, 0.5016], [0.384, 0.5125], [0.3918, 0.5246], [0.3996, 0.5412], [0.4055, 0.5534], [0.4152, 0.5578], [0.4211, 0.5655], [0.4347, 0.5725], [0.4425, 0.5827], [0.4503, 0.5872], [0.4581, 0.5923], [0.4639, 0.6058], [0.4717, 0.6262], [0.4795, 0.6307], [0.4854, 0.6447], [0.4951, 0.6575], [0.5049, 0.6626], [0.5107, 0.6703], [0.5185, 0.6805], [0.5244, 0.6875], [0.5302, 0.6927], [0.54, 0.6978], [0.5536, 0.7035], [0.5614, 0.708], [0.5673, 0.7112], [0.5789, 0.7169], [0.5867, 0.7316], [0.5926, 0.7335], [0.5984, 0.7367], [0.6043, 0.7489], [0.6121, 0.7514], [0.6199, 0.7681], [0.6257, 0.7757], [0.6335, 0.7904], [0.6413, 0.7962], [0.6472, 0.8038], [0.6589, 0.8102], [0.6686, 0.8134], [0.6784, 0.8185], [0.6862, 0.823], [0.6959, 0.8268], [0.7018, 0.8326], [0.7096, 0.8364], [0.7154, 0.8447], [0.7271, 0.8492], [0.7427, 0.855], [0.7485, 0.8581], [0.7563, 0.869], [0.7622, 0.878], [0.768, 0.8831], [0.7739, 0.8869], [0.7856, 0.8927], [0.8031, 0.8971], [0.8109, 0.9016], [0.8207, 0.9112], [0.8343, 0.9163], [0.8421, 0.9272], [0.848, 0.931], [0.8616, 0.9412], [0.8791, 0.945], [0.8889, 0.9527], [0.9006, 0.9572], [0.9064, 0.9649], [0.9259, 0.977], [0.9376, 0.9802], [0.9454, 0.9821], [0.963, 0.9885], [0.9727, 0.9911], [0.9805, 0.9942], [0.9903, 0.9974], [1.0, 1.0]], "KNeighbors Classifier": [[0.0, 0.0], [0.0546, 0.1016], [0.2164, 0.3093], [0.4951, 0.5949], [0.7037, 0.8256], [0.9142, 0.9604], [1.0, 1.0]], "Decision Tree": [[0.0, 0.0], [0.5088, 0.5962], [1.0, 1.0]], "Random Forest": [[0.0, 0.0], [0.0, 0.0006], [0.0, 0.0013], [0.0, 0.0051], [0.0, 0.0083], [0.0, 0.0109], [0.0019, 0.0147], [0.0058, 0.0179], [0.0078, 0.0243], [0.0097, 0.0313], [0.0136, 0.0377], [0.0136, 0.0441], [0.0175, 0.0543], [0.0214, 0.0633], [0.0273, 0.0722], [0.0468, 0.0818], [0.0526, 0.0927], [0.0643, 0.1061], [0.0741, 0.1259], [0.0838, 0.1431], [0.0936, 0.1661], [0.0994, 0.1827], [0.1111, 0.2045], [0.1228, 0.2243], [0.1345, 0.2447], [0.1501, 0.2709], [0.154, 0.2952], [0.1793, 0.3246], [0.193, 0.3502], [0.2125, 0.37], [0.2281, 0.3923], [0.2495, 0.4121], [0.269, 0.4351], [0.2904, 0.4645], [0.3255, 0.4875], [0.345, 0.5003], [0.3645, 0.5252], [0.3704, 0.5476], [0.3977, 0.5687], [0.4211, 0.5898], [0.4405, 0.6083], [0.46, 0.6294], [0.4854, 0.6441], [0.5088, 0.6652], [0.5283, 0.6837], [0.5478, 0.7016], [0.5575, 0.7214], [0.5731, 0.7374], [0.5809, 0.7527], [0.5984, 0.7674], [0.616, 0.7815], [0.6296, 0.7942], [0.6413, 0.8096], [0.655, 0.8192], [0.6764, 0.83], [0.692, 0.8428], [0.7135, 0.8575], [0.7193, 0.8671], [0.729, 0.8799], [0.7446, 0.8907], [0.7583, 0.8997], [0.7758, 0.9112], [0.7875, 0.9188], [0.8012, 0.9323], [0.8148, 0.938], [0.8343, 0.9425], [0.848, 0.9476], [0.8733, 0.9534], [0.883, 0.9585], [0.8928, 0.9642], [0.9025, 0.9712], [0.9162, 0.9738], [0.9279, 0.9764], [0.9376, 0.9776], [0.9454, 0.9827], [0.9513, 0.9847], [0.9591, 0.9872], [0.9649, 0.9885], [0.9727, 0.9936], [0.9747, 0.9942], [0.9766, 0.9942], [0.9805, 0.9974], [0.9903, 0.9974], [0.9922, 0.9981], [0.9942, 0.9994], [0.9981, 0.9994], [1.0, 0.9994], [1.0, 1.0]], "Random Forest (min_samples_leaf=5)": [[0.0, 0.0], [0.0039, 0.0236], [0.0117, 0.0332], [0.0175, 0.046], [0.0234, 0.0581], [0.0312, 0.0748], [0.039, 0.0984], [0.0487, 0.1048], [0.0546, 0.1144], [0.0624, 0.1265], [0.0702, 0.1457], [0.076, 0.1591], [0.0819, 0.1815], [0.0877, 0.1885], [0.0936, 0.1981], [0.0994, 0.2096], [0.1053, 0.2198], [0.1111, 0.2288], [0.117, 0.2403], [0.1228, 0.2511], [0.1326, 0.2594], [0.1384, 0.2684], [0.1481, 0.2837], [0.154, 0.2952], [0.1598, 0.3233], [0.1696, 0.3361], [0.1774, 0.338], [0.1832, 0.3463], [0.191, 0.3578], [0.1969, 0.3706], [0.2086, 0.3783], [0.2183, 0.3891], [0.2242, 0.3962], [0.23, 0.4045], [0.2398, 0.4115], [0.2456, 0.4217], [0.2554, 0.4281], [0.269, 0.4313], [0.2749, 0.4383], [0.2846, 0.4492], [0.2924, 0.4824], [0.2982, 0.4933], [0.306, 0.5048], [0.3138, 0.5169], [0.3197, 0.5348], [0.3255, 0.5412], [0.3333, 0.547], [0.3431, 0.5534], [0.3489, 0.5649], [0.3548, 0.5674], [0.3626, 0.5776], [0.3684, 0.5808], [0.3762, 0.5847], [0.384, 0.5949], [0.3938, 0.6019], [0.4035, 0.6083], [0.4113, 0.6141], [0.4172, 0.6179], [0.423, 0.6268], [0.4288, 0.6358], [0.4405, 0.6422], [0.4464, 0.6447], [0.4561, 0.6479], [0.4659, 0.6601], [0.4795, 0.6658], [0.4854, 0.6722], [0.4912, 0.6754], [0.5029, 0.6837], [0.5107, 0.6888], [0.5205, 0.6927], [0.5263, 0.6965], [0.5361, 0.7061], [0.5478, 0.7163], [0.5556, 0.7214], [0.5634, 0.7297], [0.575, 0.7367], [0.5809, 0.7476], [0.5926, 0.7565], [0.6023, 0.7687], [0.6101, 0.7789], [0.6179, 0.7859], [0.6238, 0.7955], [0.6316, 0.7994], [0.6433, 0.8089], [0.653, 0.816], [0.6589, 0.8249], [0.6667, 0.8319], [0.6725, 0.8371], [0.6784, 0.846], [0.6901, 0.8498], [0.6959, 0.8543], [0.7057, 0.862], [0.7135, 0.8639], [0.7232, 0.8831], [0.7329, 0.8888], [0.7427, 0.892], [0.7505, 0.9016], [0.7602, 0.9086], [0.7661, 0.9125], [0.7778, 0.9163], [0.7914, 0.9195], [0.7973, 0.924], [0.8051, 0.9284], [0.8187, 0.9323], [0.8285, 0.9361], [0.8382, 0.9425], [0.8499, 0.9482], [0.8558, 0.9553], [0.8655, 0.9591], [0.8733, 0.9636], [0.8791, 0.9655], [0.8928, 0.9725], [0.9084, 0.9764], [0.9298, 0.9796], [0.9357, 0.9834], [0.9435, 0.9872], [0.9552, 0.9904], [0.9747, 0.993], [0.9864, 0.9955], [1.0, 1.0]]}, "curva_cv": [[0.2, 0.9965, 0.0117], [0.205, 0.9962, 0.0127], [0.21, 0.995, 0.0132], [0.215, 0.9946, 0.0146], [0.22, 0.9941, 0.0166], [0.225, 0.993, 0.0215], [0.23, 0.9923, 0.0234], [0.235, 0.9919, 0.0268], [0.24, 0.9911, 0.0297], [0.245, 0.9899, 0.0322], [0.25, 0.9891, 0.0351], [0.255, 0.9866, 0.0385], [0.26, 0.985, 0.0405], [0.265, 0.9847, 0.0463], [0.27, 0.984, 0.0497], [0.275, 0.9827, 0.0556], [0.28, 0.9807, 0.0605], [0.285, 0.9791, 0.0678], [0.29, 0.977, 0.0736], [0.295, 0.9744, 0.0809], [0.3, 0.9724, 0.0858], [0.305, 0.9696, 0.0931], [0.31, 0.9674, 0.0975], [0.315, 0.965, 0.1073], [0.32, 0.9634, 0.1146], [0.325, 0.961, 0.1214], [0.33, 0.9575, 0.1282], [0.335, 0.9548, 0.1355], [0.34, 0.9509, 0.1433], [0.345, 0.9473, 0.1526], [0.35, 0.942, 0.1589], [0.355, 0.939, 0.1677], [0.36, 0.9345, 0.177], [0.365, 0.9287, 0.1838], [0.37, 0.9249, 0.195], [0.375, 0.9209, 0.2033], [0.38, 0.9156, 0.2101], [0.385, 0.9097, 0.2189], [0.39, 0.904, 0.2262], [0.395, 0.8977, 0.235], [0.4, 0.8912, 0.2482], [0.405, 0.8851, 0.256], [0.41, 0.8784, 0.2652], [0.415, 0.871, 0.2784], [0.42, 0.8623, 0.2896], [0.425, 0.8533, 0.2994], [0.43, 0.8461, 0.3057], [0.435, 0.838, 0.3164], [0.44, 0.8308, 0.3267], [0.445, 0.8226, 0.3379], [0.45, 0.8172, 0.352], [0.455, 0.8079, 0.3642], [0.46, 0.7982, 0.3745], [0.465, 0.7873, 0.3866], [0.47, 0.7772, 0.3993], [0.475, 0.7677, 0.4081], [0.48, 0.7571, 0.4217], [0.485, 0.7445, 0.431], [0.49, 0.7343, 0.4461], [0.495, 0.7239, 0.4603], [0.5, 0.7122, 0.4729], [0.505, 0.7009, 0.4842], [0.51, 0.689, 0.4983], [0.515, 0.6764, 0.5119], [0.52, 0.6614, 0.5261], [0.525, 0.6484, 0.5324], [0.53, 0.6349, 0.5456], [0.535, 0.6224, 0.5563], [0.54, 0.6103, 0.5695], [0.545, 0.5956, 0.5812], [0.55, 0.5828, 0.5924], [0.555, 0.57, 0.6041], [0.56, 0.5534, 0.6212], [0.565, 0.5371, 0.6304], [0.57, 0.5224, 0.6407], [0.575, 0.5058, 0.6553], [0.58, 0.4923, 0.6665], [0.585, 0.4752, 0.6782], [0.59, 0.462, 0.6889], [0.595, 0.4438, 0.6992], [0.6, 0.4298, 0.7128], [0.605, 0.4145, 0.7206], [0.61, 0.3974, 0.7333], [0.615, 0.3803, 0.744], [0.62, 0.3672, 0.7548], [0.625, 0.353, 0.7665], [0.63, 0.34, 0.7772], [0.635, 0.325, 0.7864], [0.64, 0.3097, 0.7962], [0.645, 0.2923, 0.8118], [0.65, 0.2774, 0.8274], [0.655, 0.2629, 0.8367], [0.66, 0.2493, 0.8459], [0.665, 0.2376, 0.8576], [0.67, 0.2245, 0.8645], [0.675, 0.2122, 0.8703], [0.68, 0.2009, 0.8776], [0.685, 0.1892, 0.8888], [0.69, 0.1745, 0.8986], [0.695, 0.1625, 0.9088], [0.7, 0.1531, 0.9161]], "curva_test": [[0.2, 0.9955, 0.0156], [0.205, 0.9942, 0.0214], [0.21, 0.9936, 0.0253], [0.215, 0.993, 0.0273], [0.22, 0.993, 0.0312], [0.225, 0.993, 0.037], [0.23, 0.9923, 0.0409], [0.235, 0.9911, 0.0409], [0.24, 0.9898, 0.0468], [0.245, 0.9879, 0.0487], [0.25, 0.9879, 0.0526], [0.255, 0.9872, 0.0604], [0.26, 0.984, 0.0624], [0.265, 0.9827, 0.0682], [0.27, 0.9808, 0.0702], [0.275, 0.9789, 0.076], [0.28, 0.977, 0.0897], [0.285, 0.9751, 0.0916], [0.29, 0.9732, 0.0936], [0.295, 0.9725, 0.1033], [0.3, 0.9706, 0.1072], [0.305, 0.9668, 0.1092], [0.31, 0.9655, 0.1209], [0.315, 0.9629, 0.1267], [0.32, 0.9578, 0.1345], [0.325, 0.9553, 0.1423], [0.33, 0.9521, 0.1481], [0.335, 0.9463, 0.1501], [0.34, 0.9457, 0.1559], [0.345, 0.9374, 0.1696], [0.35, 0.9342, 0.1793], [0.355, 0.9297, 0.191], [0.36, 0.9259, 0.2027], [0.365, 0.9208, 0.2086], [0.37, 0.9157, 0.2261], [0.375, 0.9112, 0.2359], [0.38, 0.908, 0.2417], [0.385, 0.8971, 0.2515], [0.39, 0.8901, 0.2632], [0.395, 0.8805, 0.2768], [0.4, 0.8748, 0.2846], [0.405, 0.8671, 0.2865], [0.41, 0.8562, 0.3041], [0.415, 0.8479, 0.3158], [0.42, 0.8422, 0.3236], [0.425, 0.8371, 0.3275], [0.43, 0.8288, 0.3372], [0.435, 0.816, 0.345], [0.44, 0.8089, 0.3567], [0.445, 0.7994, 0.3684], [0.45, 0.7898, 0.3782], [0.455, 0.7764, 0.3938], [0.46, 0.7649, 0.3996], [0.465, 0.7565, 0.4113], [0.47, 0.7476, 0.4191], [0.475, 0.7361, 0.4327], [0.48, 0.7259, 0.4405], [0.485, 0.7163, 0.4522], [0.49, 0.7029, 0.4659], [0.495, 0.692, 0.4795], [0.5, 0.6824, 0.499], [0.505, 0.669, 0.5185], [0.51, 0.6556, 0.5419], [0.515, 0.6441, 0.5556], [0.52, 0.6326, 0.5712], [0.525, 0.6166, 0.5848], [0.53, 0.6026, 0.6043], [0.535, 0.5891, 0.6218], [0.54, 0.5732, 0.6413], [0.545, 0.561, 0.655], [0.55, 0.547, 0.6667], [0.555, 0.5348, 0.6784], [0.56, 0.5195, 0.6842], [0.565, 0.5003, 0.6959], [0.57, 0.4799, 0.7076], [0.575, 0.4575, 0.7154], [0.58, 0.4441, 0.7212], [0.585, 0.4307, 0.7368], [0.59, 0.4109, 0.7622], [0.595, 0.3962, 0.7739], [0.6, 0.3834, 0.7817], [0.605, 0.3725, 0.7914], [0.61, 0.3623, 0.807], [0.615, 0.3476, 0.8129], [0.62, 0.3335, 0.8343], [0.625, 0.3163, 0.8441], [0.63, 0.2952, 0.846], [0.635, 0.2831, 0.8558], [0.64, 0.2696, 0.8616], [0.645, 0.255, 0.8733], [0.65, 0.2364, 0.885], [0.655, 0.2243, 0.8928], [0.66, 0.2109, 0.8986], [0.665, 0.193, 0.9123], [0.67, 0.1808, 0.922], [0.675, 0.1687, 0.922], [0.68, 0.1546, 0.9279], [0.685, 0.1419, 0.9318], [0.69, 0.1284, 0.9376], [0.695, 0.1176, 0.9435], [0.7, 0.1118, 0.9474]], "umbral": 0.39, "cm": {"0.5": [256, 257, 497, 1068], "0.39": [135, 378, 172, 1393]}, "imp": {"hora_num": 0.1308, "hora_sin": 0.1307, "longitud": 0.1259, "hora_cos": 0.1175, "latitud": 0.1172, "abscisa": 0.1101, "mes": 0.082, "dia_semana": 0.0697, "sentido": 0.0517, "via": 0.0302, "noche": 0.0207, "fin_de_semana": 0.0135}, "part": [8309, 2078], "bal": {"orig": [2051, 6258], "rus": [2051, 2051], "smote": [6258, 6258], "sim": [3000, 3000]}, "clases": [2564, 7823]};</script>
+<script>
+{
+const D = window.D, $ = id => document.getElementById(id);
+const C = {ink:'#1d2024', mut:'#50565e', red:'#d62718', green:'#1e8a3e', blue:'#1f63b0', grey:'#b3b7bc', line:'#d6d3cb'};
+const pc = (v, d = 0) => (v * 100).toFixed(d).replace('.', ',') + ' %';
+const f3 = v => v.toFixed(3).replace('.', ',');
+const nf = n => n.toLocaleString('es-CO');
+
+/* road bands: one per row, with a km post above each card */
+{ let k = 0;
+  document.querySelectorAll('.prow').forEach((row, ri) => {
+    const s = row.querySelector('.rband'), W = s.clientWidth, H = 86, top = s.getBoundingClientRect().left;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let g = `<rect x="0" y="22" width="${W}" height="44" fill="#3a3e44"/><rect x="0" y="22" width="${W}" height="5" fill="#fff"/><rect x="0" y="61" width="${W}" height="5" fill="#fff"/>`;
+    for (let x = 20; x < W; x += 120) g += `<rect x="${x}" y="41" width="60" height="7" rx="3" fill="#ffc72c"/>`;
+    g += `<path d="M${W - 4} 44 l-34 -20 v40 z" fill="#ffc72c" stroke="#1d2024" stroke-width="4"/>`;
+    row.querySelectorAll('.card').forEach(c => { const r = c.getBoundingClientRect(), cx = r.left - top + r.width / 2;
+      g += `<rect x="${cx - 54}" y="4" width="108" height="78" rx="10" fill="#fff" stroke="#1d2024" stroke-width="5"/><rect x="${cx - 54}" y="4" width="108" height="22" rx="10" fill="#1e8a3e" stroke="#1d2024" stroke-width="5"/><text x="${cx}" y="66" text-anchor="middle" font-size="34" font-weight="800">K${k++}</text>`; });
+    s.innerHTML = g; }); }
+
+/* 0/1 grid icon */
+{ let g = ''; const bits = [1,0,0,0,1,0,0,0,1,1,0,0];
+  bits.forEach((b, i) => { const x = 18 + (i % 3) * 36, y = 20 + Math.floor(i / 3) * 36;
+    g += `<rect x="${x}" y="${y}" width="32" height="32" rx="5" fill="${b ? '#1d2024' : '#fff'}" stroke="#1d2024" stroke-width="4"/>`; });
+  $('grid01').innerHTML = g; }
+
+/* mini: class split */
+{ const [n0, n1] = D.clases, t = n0 + n1;
+  $('mClases').innerHTML = `<div style="display:flex;height:44px;border:4px solid ${C.ink};border-radius:8px;overflow:hidden;font-size:24px;font-weight:800;color:#fff">
+  <div style="width:${n1 / t * 100}%;background:${C.red};padding:6px 12px">Con heridos ${pc(n1 / t, 1)}</div>
+  <div style="flex:1;background:${C.green};padding:6px 10px">${pc(n0 / t, 1)}</div></div>`; }
+
+/* mini: hour bars */
+{ const W = 500, H = 112, m = {l: 62, b: 26, t: 10}, bw = (W - m.l) / 24, avg = D.clases[1] / (D.clases[0] + D.clases[1]);
+  const y = v => m.t + (1 - v) * (H - m.t - m.b);
+  let g = '';
+  for (const v of [0, .5, 1]) g += `<line x1="${m.l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${C.line}" stroke-width="2"/><text x="${m.l - 8}" y="${y(v) + 8}" font-size="22" text-anchor="end">${v * 100}%</text>`;
+  D.horas.forEach(([h, p]) => { g += `<rect x="${m.l + h * bw + 2}" y="${y(p)}" width="${bw - 4}" height="${y(0) - y(p)}" rx="2" fill="${h < 5 ? C.blue : C.grey}"/>`;
+    if (h % 3 === 0) g += `<text x="${m.l + h * bw + bw / 2}" y="${H - 4}" font-size="22" text-anchor="middle">${h}</text>`; });
+  g += `<line x1="${m.l}" x2="${W}" y1="${y(avg)}" y2="${y(avg)}" stroke="${C.ink}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  $('mHoras').innerHTML = `<svg width="${W}" height="${H}">${g}</svg><div class="key" style="margin-top:0"><span><i style="background:${C.blue}"></i>0 a 4 h</span><span>- - - promedio 75,3 %</span></div>`; }
+
+/* mini: partition */
+{ const [a, b] = D.part, t = a + b;
+  $('mPart').innerHTML = `<div style="display:flex;height:44px;border:4px solid ${C.ink};border-radius:8px;overflow:hidden;font-size:24px;font-weight:800">
+  <div style="width:${a / t * 100}%;background:#ffc72c;padding:6px 12px">Entrenamiento ${nf(a)} (80 %)</div>
+  <div style="flex:1;background:${C.ink};color:#fff;padding:6px 10px">Prueba ${nf(b)}</div></div>`; }
+
+/* mini: balancing variants */
+{ const v = [['Original', D.bal.orig], ['Subm.', D.bal.rus], ['SMOTE', D.bal.smote], ['Simétrica', D.bal.sim]];
+  const W = 500, H = 132, mx = 6258, cw = W / 4, y = n => 20 + (1 - n / mx) * (H - 60);
+  let g = '';
+  v.forEach(([name, [c0, c1]], i) => { const x = i * cw + 14, bw = (cw - 60) / 2;
+    g += `<rect x="${x}" y="${y(c0)}" width="${bw}" height="${H - 40 - y(c0)}" fill="${C.green}" stroke="${C.ink}" stroke-width="3"/><rect x="${x + bw + 6}" y="${y(c1)}" width="${bw}" height="${H - 40 - y(c1)}" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>`;
+    g += `<text x="${x}" y="${y(Math.max(c0, c1)) - 6}" font-size="18" font-weight="600">${nf(c0)}/${nf(c1)}</text>`;
+    g += `<text x="${x}" y="${H - 8}" font-size="22" font-weight="${i === 3 ? 800 : 400}">${name}</text>`; });
+  g += `<line x1="0" x2="${W}" y1="${H - 40}" y2="${H - 40}" stroke="${C.ink}" stroke-width="3"/>`;
+  $('mBal').innerHTML = `<svg width="${W}" height="${H}">${g}</svg><div class="key" style="margin-top:0"><span><i style="background:${C.green}"></i>clase 0</span><span><i style="background:${C.red}"></i>clase 1</span></div>`; }
+
+/* table */
+{ const names = {'Random Forest (min_samples_leaf=5)': 'RF, min_samples_leaf=5', 'Random Forest': 'Random Forest (100)', 'Logistic Regression': 'Regresión logística', 'KNeighbors Classifier': 'KNN (k = 5)', 'Decision Tree': 'Árbol sin poda', 'Referencia: siempre "hay heridos"': 'Constante "hay heridos"'};
+  const rows = Object.entries(D.metricas).sort((a, b) => b[1]['ROC-AUC'] - a[1]['ROC-AUC']);
+  $('tab').tBodies[0].innerHTML = rows.map(([k, m]) => `<tr class="${k.startsWith('Random Forest (') ? 'win' : k.startsWith('Ref') ? 'ref' : ''}"><td>${names[k]}</td><td class="mono"><span class="aucb" style="width:${Math.max(4, (m['ROC-AUC'] - .5) / .15 * 80)}px"></span>${f3(m['ROC-AUC'])}</td><td class="r">${pc(m.Recall, 1)}</td><td class="r">${pc(m.Specificity, 1)}</td><td class="r">${pc(m.Accuracy, 1)}</td></tr>`).join(''); }
+
+/* ROC */
+{ const s = $('roc'), W = 480, H = 420, m = {l: 92, r: 14, t: 14, b: 64}, x = v => m.l + v * (W - m.l - m.r), y = v => m.t + (1 - v) * (H - m.t - m.b);
+  const order = ['Decision Tree', 'KNeighbors Classifier', 'Logistic Regression', 'Random Forest', 'Random Forest (min_samples_leaf=5)'];
+  const col = {'Decision Tree': '#c9ccd0', 'KNeighbors Classifier': '#9ea3a9', 'Logistic Regression': C.blue, 'Random Forest': '#50565e', 'Random Forest (min_samples_leaf=5)': C.red};
+  const lab = {'Decision Tree': 'Árbol', 'KNeighbors Classifier': 'KNN', 'Logistic Regression': 'Reg. logística', 'Random Forest': 'RF (100)', 'Random Forest (min_samples_leaf=5)': 'RF, hoja ≥ 5'};
+  let g = '';
+  for (const v of [0, .25, .5, .75, 1]) g += `<line x1="${x(0)}" x2="${x(1)}" y1="${y(v)}" y2="${y(v)}" stroke="${C.line}" stroke-width="2"/><text x="${m.l - 10}" y="${y(v) + 8}" font-size="22" text-anchor="end">${String(v).replace('.', ',')}</text><text x="${x(v)}" y="${H - 34}" font-size="22" text-anchor="middle">${String(v).replace('.', ',')}</text>`;
+  g += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="${C.ink}" stroke-width="2" stroke-dasharray="8 6"/>`;
+  for (const k of order) g += `<path d="${D.roc[k].map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="${col[k]}" stroke-width="${k.includes('leaf') ? 6 : 3.5}"/>`;
+  g += `<text x="${(m.l + W) / 2}" y="${H - 4}" font-size="22" text-anchor="middle">Tasa de falsos positivos</text>`;
+  g += `<text transform="translate(22 ${(m.t + H - m.b) / 2}) rotate(-90)" font-size="22" text-anchor="middle">Tasa de verdaderos positivos</text>`;
+  s.innerHTML = g;
+  $('rocKey').innerHTML = order.slice().reverse().map(k => `<span><i style="background:${col[k]}"></i>${lab[k]} ${f3(D.metricas[k]['ROC-AUC'])}</span>`).join(''); }
+
+/* threshold */
+{ const s = $('thr'), W = 650, H = 270, m = {l: 74, r: 14, t: 16, b: 52}, x = u => m.l + (u - .2) / .5 * (W - m.l - m.r), y = v => m.t + (1 - v) * (H - m.t - m.b);
+  const cv = D.curva_cv.filter(c => c[0] <= .7);
+  let g = '';
+  for (const v of [0, .25, .5, .75, 1]) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${C.line}" stroke-width="2"/><text x="${m.l - 10}" y="${y(v) + 8}" font-size="22" text-anchor="end">${v * 100} %</text>`;
+  for (const u of [.2, .3, .4, .5, .6, .7]) g += `<text x="${x(u)}" y="${H - 22}" font-size="22" text-anchor="middle">${u.toFixed(1).replace('.', ',')}</text>`;
+  g += `<text x="${(m.l + W) / 2}" y="${H - 0}" font-size="22" text-anchor="middle">Umbral t</text>`;
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(.9)}" y2="${y(.9)}" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 6"/>`;
+  const p = i => cv.map((c, k) => `${k ? 'L' : 'M'}${x(c[0]).toFixed(1)},${y(c[i]).toFixed(1)}`).join('');
+  g += `<path d="${p(1)}" fill="none" stroke="${C.red}" stroke-width="5"/><path d="${p(2)}" fill="none" stroke="${C.blue}" stroke-width="5"/>`;
+  g += `<line x1="${x(.5)}" x2="${x(.5)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.mut}" stroke-width="3" stroke-dasharray="10 6"/><text x="${x(.5) + 8}" y="${H - m.b - 12}" font-size="22" paint-order="stroke" stroke="#fff" stroke-width="6">t = 0,5</text>`;
+  g += `<line x1="${x(D.umbral)}" x2="${x(D.umbral)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.red}" stroke-width="5"/><text x="${x(D.umbral) - 8}" y="${H - m.b - 12}" font-size="22" font-weight="800" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="6">t* = 0,39</text>`;
+  s.innerHTML = g;
+  const cm = (t, [tn, fp, fn, tp]) => `<div><h4 style="font-size:26px;margin-bottom:6px">t = ${t}</h4><div class="cm"><span></span><span class="h">Pred. 0</span><span class="h">Pred. 1</span>
+    <span class="h">Real 0</span><div class="c" style="background:#d8eedd">${tn}<small>VN</small></div><div class="c" style="background:#fde2df">${fp}<small>FP</small></div>
+    <span class="h">Real 1</span><div class="c" style="background:${C.red};color:#fff">${fn}<small>FN</small></div><div class="c" style="background:#d8eedd">${tp}<small>VP</small></div></div>
+    <div class="key" style="margin-top:6px;font-size:21px;white-space:nowrap">Recall ${pc(tp / (tp + fn), 1)}, especif. ${pc(tn / (tn + fp), 1)}</div></div>`;
+  $('cms').innerHTML = cm('0,50', D.cm['0.5']) + cm('0,39 (t*)', D.cm['0.39']); }
+
+/* importance */
+{ const s = $('imp'), W = 480, H = 420, e = Object.entries(D.imp), lw = 190, bh = (H - 20) / e.length, mx = .14;
+  const lugar = ['longitud', 'latitud', 'abscisa', 'via', 'sentido'];
+  let g = '';
+  e.forEach(([k, v], i) => { const yy = 10 + i * bh, w = v / mx * (W - lw - 80);
+    g += `<text x="${lw - 12}" y="${yy + bh / 2 + 8}" font-size="23" text-anchor="end">${k}</text><rect x="${lw}" y="${yy + 6}" width="${w}" height="${bh - 14}" rx="3" fill="${lugar.includes(k) ? C.blue : C.ink}"/><text x="${lw + w + 8}" y="${yy + bh / 2 + 8}" font-size="22" class="mono">${f3(v)}</text>`; });
+  s.innerHTML = g;
+  s.insertAdjacentHTML('afterend', `<div class="key"><span><i style="background:${C.ink}"></i>tiempo</span><span><i style="background:${C.blue}"></i>lugar</span></div>`); }
+
+/* overflow check for the build */
+document.title = 'h=' + document.querySelector('.foot').getBoundingClientRect().height + ' over=' + (document.querySelector('.page').scrollHeight - 3780);
+}
+</script>
+</body>
+</html>
