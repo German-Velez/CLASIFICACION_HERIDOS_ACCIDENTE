@@ -25,15 +25,154 @@ tr.fila{cursor:pointer}tr.fila:hover{background:#faf8f3}tr.sel{background:var(--
 .reco{border-top:5px solid var(--verde)}.reco.av{border-top-color:var(--naranja)}.reco h3{margin:6px 0}.reco b.num{font-size:2rem;display:block;letter-spacing:-.02em}
 .scroll{overflow-x:auto}.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.82rem;padding:6px 9px;border-radius:6px;opacity:0;z-index:10}
 .leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:6px}.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---- pestañas y EDA ---- */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:6px 0 0}
+.tabs .in{max-width:1100px;margin:auto;padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap}@media(max-width:700px){.tabs .in{flex-wrap:nowrap;overflow-x:auto}}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 .85rem "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.tabs button small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button[aria-selected=true] small{color:#d8dce2}
+.tabs button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.pest{display:none}.pest.on{display:block}
+.pest>h2:first-child{margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 18px}
+.kpis .card{margin:0;padding:14px 16px}.kpis b{display:block;font-size:1.6rem;letter-spacing:-.02em}.kpis span{color:var(--muted);font-size:.86rem}
+.grupos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:900px){.grupos{grid-template-columns:1fr 1fr}}
+.gr{border-radius:10px;padding:12px;border:1px solid var(--line);border-top:5px solid var(--gc)}
+.gr h4{margin:0 0 4px}.gr p{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.gr code,.chip{display:inline-block;font-size:.78rem;background:#f3f0e8;border-radius:5px;padding:1px 6px;margin:2px 2px 0 0}
+.chip{color:#fff;background:var(--gc);font-weight:600}
+table.te th,table.te td{text-align:left;white-space:normal;vertical-align:top}
+table.te td.n,table.te th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{display:inline-block;height:8px;border-radius:4px;background:var(--naranja);vertical-align:middle;margin-left:6px}
+.ck{font-weight:700}.ck.si{color:var(--verde)}.ck.no{color:var(--naranja)}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.sel button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.sel button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.eda h3{margin:0 0 6px}
+
+.cm-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-bottom:12px}
+@media(max-width:700px){.cm-ctrl{grid-template-columns:1fr}}
+.cm-ctrl label{font-weight:600;display:flex;justify-content:space-between}
+.cm-ctrl label b{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--azul)}
+.cm-ctrl input[type=range]{width:100%;accent-color:var(--azul)}
+table.cm{border-collapse:separate;border-spacing:4px;font-size:.92rem}
+table.cm th,table.cm td{border:0;padding:10px 12px;text-align:center;white-space:normal;vertical-align:middle}
+table.cm thead th{color:var(--muted);font-weight:600;font-size:.82rem}
+table.cm th.rl{text-align:left;color:var(--ink);font-weight:600;background:#f3f0e8;border-radius:8px}
+table.cm td.c{border-radius:10px;min-width:120px;font-variant-numeric:tabular-nums}
+table.cm td.c b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+table.cm td.c small{display:block;font-size:.76rem;opacity:.85}
+table.cm td.tot{background:#f6f4ef;border-radius:8px;font-variant-numeric:tabular-nums}
+table.cm td.m{background:var(--suave);border-radius:8px;text-align:left;font-variant-numeric:tabular-nums}
+table.cm td.m b{font-size:1.1rem}table.cm td.m small{display:block;color:var(--muted);font-size:.75rem}
+table.cm tr.glob td{background:#f3f0e8;border-radius:8px;text-align:left}
+table.cm tr.glob td b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+table.cm tr.glob td small{display:block;color:var(--muted);font-size:.75rem}
+.cm-vp{background:#dcebdf;color:#1d4d2e}.cm-vn{background:#dbe6f1;color:#1d3a57}.cm-fp{background:#f7ead5;color:#7a4510}.cm-fn{background:#f6d9d5;color:#7d2418}
+.cm-presets{display:flex;gap:6px;flex-wrap:wrap}
+.cm-presets button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.cm-presets button:hover{border-color:var(--azul)}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:24px}
 </style>
 </head>
 <body>
 <header>
   <h1>¿Qué variable objetivo vale la pena predecir?</h1>
-  <p class="lead">Comparación justa de 9 etiquetas candidatas con los 10.408 accidentes del Oriente antioqueño: el mismo modelo (Gradient Boosting de scikit-learn con <code>class_weight='balanced'</code>) y la misma división temporal (entrenamiento hasta 2024, prueba 2025–2026).</p>
+  <p class="lead">Primero, el <b>análisis exploratorio (EDA)</b> del dataset inicial, tal como viene en <code>accidentes_historico.csv</code>: calidad de los datos, valores atípicos, distribuciones y agrupaciones. Después, la comparación de 9 variables objetivo candidatas.</p>
 </header>
+<nav class="tabs" id="tabs-eda" aria-label="Secciones"><div class="in" role="tablist">
+  <button role="tab" data-p="calidad">EDA 1 · Calidad<small>estructura, nulos y duplicados</small></button>
+  <button role="tab" data-p="atipicos">EDA 2 · Atípicos<small>criterio IQR y revisión</small></button>
+  <button role="tab" data-p="distribuciones">EDA 3 · Distribuciones<small>cada variable por separado</small></button>
+  <button role="tab" data-p="agrupaciones">EDA 4 · Agrupaciones<small>cruces con el resultado</small></button>
+  <button role="tab" data-p="objetivo">¿Qué variable predecir?<small>9 candidatas comparadas</small></button>
+  <button role="tab" data-p="matriz">Matriz de confusión<small>variable elegida y umbral</small></button>
+</div></nav>
 <main>
+<section class="pest eda" id="p-calidad" role="tabpanel">
+  <h2>EDA 1 · Estructura y calidad de los datos</h2>
+  <p class="lead">Lo primero es saber qué hay en el archivo: cuántos registros y columnas, de qué tipo es cada una, si hay vacíos, duplicados o valores imposibles.</p>
+  <div class="kpis" id="e-kpis"></div>
+  <div class="card"><h3>¿Cómo se agrupan las variables?</h3>
+    <p style="margin:0 0 10px">Las 12 columnas se organizan en cinco grupos según lo que describen. Los grupos de <b>tiempo</b>, <b>lugar</b> y <b>evento</b> son candidatos a variables de entrada. Del grupo <b>resultado</b> salen las variables objetivo.</p>
+    <div class="grupos" id="e-grupos"></div></div>
+  <div class="card scroll"><h3>Diccionario y perfil de columnas</h3><table class="te" id="e-cols"></table>
+    <div class="nota alerta" id="e-codigo"></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Valores nulos</h3><svg id="e-nulos" viewBox="0 0 520 170"></svg><div class="nota" id="e-nulos-txt"></div></div>
+    <div class="card scroll"><h3>Duplicados y validez</h3><table class="te" id="e-checks"></table></div>
+  </div>
+  <div class="card"><h3>Cobertura temporal</h3><svg id="e-anios" viewBox="0 0 900 230"></svg>
+    <div class="nota alerta">2021 empieza en <b>octubre</b> y 2026 llega hasta <b>julio</b>. Comparar totales por año sin corregir por los meses cubiertos haría parecer que esos años tuvieron menos accidentes.</div></div>
+</section>
+
+<section class="pest eda" id="p-atipicos" role="tabpanel">
+  <h2>EDA 2 · Valores atípicos</h2>
+  <p class="lead">Se usó el criterio de Tukey: un valor es atípico si queda por debajo de Q1 − 1,5·IQR o por encima de Q3 + 1,5·IQR, donde IQR = Q3 − Q1. Un atípico no es necesariamente un error. Cada caso se revisa antes de decidir qué hacer.</p>
+  <div class="card scroll"><table class="te" id="e-iqr"></table></div>
+  <div class="card"><h3>Diagramas de caja</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Cada variable con su propia escala. Caja = Q1 a Q3, línea = mediana, bigotes hasta el último valor dentro de los límites, puntos rojos = atípicos.</p>
+    <div class="grid2" id="e-cajas"></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Lesionados por accidente</h3><svg id="e-les" viewBox="0 0 520 260"></svg>
+      <div class="nota alerta" id="e-les-txt"></div></div>
+    <div class="card"><h3>Víctimas fatales por accidente</h3><svg id="e-fat" viewBox="0 0 520 260"></svg>
+      <div class="nota" id="e-fat-txt"></div></div>
+  </div>
+  <div class="card scroll"><h3>Los accidentes con más lesionados</h3><table class="te" id="e-top"></table>
+    <p style="font-size:.88rem;color:var(--muted);margin:8px 0 0">Son colisiones y volcamientos con muchos ocupantes (por ejemplo, buses). Son eventos reales, no errores de digitación.</p></div>
+  <div class="card"><h3>Abscisa por vía</h3><svg id="e-absvia" viewBox="0 0 900 420"></svg>
+    <div class="nota" id="e-abs-txt"></div></div>
+  <div class="nota ok" id="e-atip-concl"></div>
+</section>
+
+<section class="pest eda" id="p-distribuciones" role="tabpanel">
+  <h2>EDA 3 · Distribución de cada variable</h2>
+  <p class="lead">Análisis univariado: cómo se reparten los accidentes en cada variable, sin cruzarla todavía con el resultado.</p>
+  <div class="grid2">
+    <div class="card"><h3>Gravedad del accidente</h3><svg id="e-grav" viewBox="0 0 520 170"></svg>
+      <div class="nota alerta">Fuerte <b>desbalance</b>: solo el 2,9 % de los accidentes tiene víctimas fatales. Por eso, para esa clase la exactitud (accuracy) no sirve como métrica: hay que mirar recall, F1 o la curva Precision-Recall.</div></div>
+    <div class="card"><h3>Accidentes por vía</h3><svg id="e-via" viewBox="0 0 520 400"></svg></div>
+  </div>
+  <div class="card"><h3>Tipo de accidente (17 clases)</h3><svg id="e-tipo" viewBox="0 0 900 600"></svg>
+    <div class="nota">Las barras grises tienen <b>menos de 50 casos</b>. Con tan pocos ejemplos un modelo no puede aprender esas clases: conviene agruparlas (ver <i>EDA 4 · Agrupaciones</i>).</div></div>
+  <div class="card"><h3>Sentido de circulación (22 categorías)</h3><svg id="e-sentido" viewBox="0 0 900 700"></svg></div>
+  <div class="card"><h3>Hora del día</h3><svg id="e-hora" viewBox="0 0 900 260"></svg>
+    <div class="nota">Los accidentes se concentran entre las 6:00 y las 19:00, con picos en las horas de mayor tráfico. La madrugada tiene pocos casos.</div></div>
+  <div class="grid2">
+    <div class="card"><h3>Día de la semana</h3><svg id="e-dia" viewBox="0 0 520 260"></svg></div>
+    <div class="card"><h3>Mes del año (todos los años)</h3><svg id="e-mes" viewBox="0 0 520 260"></svg></div>
+  </div>
+  <div class="card"><h3>Evolución mensual</h3><svg id="e-mensual" viewBox="0 0 900 260"></svg></div>
+</section>
+
+<section class="pest eda" id="p-agrupaciones" role="tabpanel">
+  <h2>EDA 4 · Agrupaciones y relación con el resultado</h2>
+  <p class="lead">Análisis bivariado: se agrupan los accidentes por cada variable (<code>groupby</code>) y se compara qué proporción tuvo heridos o víctimas fatales. Promedio general: <b id="e-base"></b> con heridos y <b id="e-basef"></b> con víctimas fatales.</p>
+  <div class="card scroll"><h3>De 17 tipos a 6 grupos por mecanismo</h3>
+    <p style="margin:0 0 8px">Para evitar clases con muy pocos casos, los tipos se agrupan según cómo ocurre el accidente.</p>
+    <table class="te" id="e-map"></table></div>
+  <div class="card scroll"><h3>Por tipo agrupado</h3><div class="sel" id="e-sel-tipo"></div><table class="te" id="e-gtipo"></table>
+    <div class="nota alerta">"Colisión solo latas" tiene <b>0 lesionados</b> en sus 1.026 casos: el nombre ya dice el resultado. Por eso el tipo original produce <b>fuga de información</b> si se usa para predecir heridos.</div></div>
+  <div class="card scroll"><h3>Por vía</h3><table class="te" id="e-gvia"></table></div>
+  <div class="card"><h3>Por hora del día: cantidad y % con heridos</h3><svg id="e-ghora" viewBox="0 0 900 300"></svg>
+    <div class="nota">Aunque de madrugada hay pocos accidentes, en esas horas la proporción con heridos baja a cerca de la mitad. Es la señal más clara de las variables de tiempo.</div></div>
+  <div class="card"><h3>Día de la semana × hora</h3><div class="sel" id="e-sel-heat"></div><div class="scroll"><svg id="e-heat" viewBox="0 0 900 260"></svg></div></div>
+  <div class="grid2">
+    <div class="card scroll"><h3>Por franja</h3><table class="te" id="e-franjas"></table></div>
+    <div class="card"><h3>Fuerza de asociación (V de Cramér)</h3><svg id="e-cramer" viewBox="0 0 520 330"></svg>
+      <p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">0 = ninguna asociación, 1 = total. Barras azules: con "¿hubo heridos?"; naranjas: con "¿hubo víctima fatal?".</p></div>
+  </div>
+  <div class="card"><h3>Correlación entre variables numéricas (Spearman)</h3><div class="scroll"><svg id="e-spear" viewBox="0 0 640 470" style="max-width:640px;margin:auto"></svg></div>
+    <div class="nota">No hay correlaciones fuertes entre las variables de entrada, salvo entre la abscisa y las coordenadas, que describen el mismo lugar. Lesionados y víctimas fatales casi no se correlacionan con la hora o el mes: la señal de lugar y tiempo es débil.</div></div>
+  <div class="card"><h3>Conclusiones del EDA</h3><ol id="e-concl" style="padding-left:20px;margin:0"></ol></div>
+</section>
+
+<section class="pest" id="p-objetivo" role="tabpanel">
+  <h2>¿Qué variable objetivo vale la pena predecir?</h2>
+  <p class="lead">Comparación justa de 9 etiquetas candidatas con los 10.408 accidentes del Oriente antioqueño: el mismo modelo (Gradient Boosting de scikit-learn con <code>class_weight='balanced'</code>) y la misma división temporal (entrenamiento hasta 2024, prueba 2025–2026).</p>
+
   <h2>1 · Recomendación</h2>
   <p class="lead">Las tres etiquetas con mejor balance entre señal, utilidad práctica y valor didáctico.</p>
   <div class="grid3" id="recos"></div>
@@ -69,6 +208,29 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:24px}
 
   <h2>6 · Conclusiones</h2>
   <div class="card" id="concl"></div>
+</section>
+
+<section class="pest" id="p-matriz" role="tabpanel">
+  <h2>Matriz de confusión de la variable elegida</h2>
+  <p class="lead">Variable objetivo: <b>¿Hubo lesionados?</b> con lugar, tiempo y tipo agrupado (la recomendada). Modelo: Gradient Boosting con <code>class_weight='balanced'</code>, entrenado con los <span id="cm-ntr"></span> accidentes hasta 2024 y evaluado con los <span id="cm-nte"></span> de 2025–2026. El modelo entrega una <b>probabilidad</b>, y el <b>umbral</b> decide desde qué probabilidad se predice "con heridos".</p>
+  <div class="card">
+    <div class="cm-ctrl">
+      <div><label for="cm-u">Umbral de decisión <b id="cm-uv"></b></label>
+        <input type="range" id="cm-u" min="0.01" max="0.99" step="0.01" value="0.5"></div>
+      <div class="cm-presets" id="cm-presets"></div>
+    </div>
+    <div class="scroll"><table class="cm" id="cm-tabla"></table></div>
+    <div class="nota" id="cm-lectura"></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Métricas según el umbral</h3><svg id="cm-curvas" viewBox="0 0 520 330"></svg>
+      <div class="leyenda" id="cm-ley"></div></div>
+    <div class="card"><h3 style="margin-top:0">Probabilidades que asigna el modelo</h3><svg id="cm-hist" viewBox="0 0 520 330"></svg>
+      <div class="leyenda"><span><i style="background:#3c8d5a"></i>Con heridos (real)</span><span><i style="background:#2f5d8a"></i>Sin heridos (real)</span><span><i style="background:#c0392b"></i>Umbral</span></div>
+      <p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">Lo que queda a la derecha de la línea se predice "con heridos". Si las dos distribuciones se superponen mucho, ningún umbral las separa bien.</p></div>
+  </div>
+  <div class="nota">El <b>ROC-AUC</b> (<span id="cm-auc"></span>) y el <b>AP</b> (<span id="cm-ap"></span>) no dependen del umbral: miden qué tan bien ordena el modelo. El umbral solo decide dónde se corta. ¿Qué error cuesta más? En el despacho de ambulancias, un <b>falso negativo</b> (no enviar ambulancia cuando hay heridos) suele ser más grave que un <b>falso positivo</b>. Por eso conviene un umbral que priorice el recall.</div>
+</section>
 </main>
 <footer>Generado con <code>analizar_variables_objetivo.py</code> · Curso de clasificación EIA · solo scikit-learn</footer>
 <div class="tip" id="tip"></div>
@@ -158,6 +320,317 @@ barrasH(document.getElementById("g-fuga"),["Con tipo ORIGINAL (17 clases)","Con 
  <li>Las etiquetas que dependen solo del lugar y la hora para distinguir tipos (atropello, caída de moto, fin de semana) tienen <b>señal débil</b> (AUC ≈ 0,6).</li>
  <li><b>Tramos críticos:</b> contar accidentes pasados (AUC ${num(T.auc_regla_accidentes)}) es tan bueno como un Random Forest (${num(T.auc_modelo)}). No siempre hace falta un modelo.</li></ol>
  <div class="nota" style="margin-top:14px">Estas métricas salen de un solo modelo sin ajustar. En un cuaderno completo, con ajuste de hiperparámetros y más variables, pueden moverse algunos puntos, pero el orden entre candidatas debería mantenerse.</div>`}
+}
+</script>
+<script>
+/* ================= EDA del dataset inicial ================= */
+{
+const E = {"calidad": {"n": 10408, "ncol": 12, "fmin": "2021-10-01", "fmax": "2026-07-31", "cols": [{"col": "id", "dtype": "int64", "nat": "Numérica discreta", "grupo": "Identificación", "nulos": 0, "unicos": 10408, "ej": "3", "desc": "Identificador interno del registro"}, {"col": "codigo", "dtype": "float64", "nat": "Texto (código)", "grupo": "Identificación", "nulos": 0, "unicos": 10408, "ej": "2021.04083", "desc": "Código del reporte (año.consecutivo)"}, {"col": "tipo", "dtype": "object (texto)", "nat": "Categórica nominal", "grupo": "Evento", "nulos": 0, "unicos": 17, "ej": "Colisión", "desc": "Tipo de accidente (17 clases)"}, {"col": "via", "dtype": "object (texto)", "nat": "Categórica nominal", "grupo": "Lugar", "nulos": 0, "unicos": 11, "ej": "Medellín - El Santuario", "desc": "Vía de la concesión"}, {"col": "sentido", "dtype": "object (texto)", "nat": "Categórica nominal", "grupo": "Lugar", "nulos": 41, "unicos": 21, "ej": "Santuario - Medellin", "desc": "Sentido de circulación"}, {"col": "fecha", "dtype": "object (texto)", "nat": "Fecha", "grupo": "Tiempo", "nulos": 0, "unicos": 1758, "ej": "1/10/2021", "desc": "Fecha del accidente (d/m/aaaa)"}, {"col": "hora", "dtype": "object (texto)", "nat": "Hora", "grupo": "Tiempo", "nulos": 0, "unicos": 9664, "ej": "06:22:03", "desc": "Hora del accidente (hh:mm:ss)"}, {"col": "abscisa", "dtype": "int64", "nat": "Numérica continua", "grupo": "Lugar", "nulos": 0, "unicos": 3136, "ej": "30960", "desc": "Punto de la vía, en metros desde el inicio"}, {"col": "lesionados", "dtype": "int64", "nat": "Numérica discreta (conteo)", "grupo": "Resultado", "nulos": 0, "unicos": 16, "ej": "1", "desc": "Número de personas lesionadas"}, {"col": "victimas_fatales", "dtype": "int64", "nat": "Numérica discreta (conteo)", "grupo": "Resultado", "nulos": 0, "unicos": 4, "ej": "0", "desc": "Número de personas fallecidas"}, {"col": "longitud", "dtype": "float64", "nat": "Numérica continua", "grupo": "Lugar", "nulos": 21, "unicos": 5075, "ej": "-75.39311524590386", "desc": "Coordenada geográfica (grados)"}, {"col": "latitud", "dtype": "float64", "nat": "Numérica continua", "grupo": "Lugar", "nulos": 21, "unicos": 5075, "ej": "6.224963482481382", "desc": "Coordenada geográfica (grados)"}], "dup_full": 0, "dup_id": 0, "dup_cod": 0, "dup_evento": 0, "bad_fecha": 0, "bad_hora": 0, "neg": 0, "fuera": 21, "sin_coord_fuera": 21, "fatal_sin_les": 208, "n_fatal": 303, "codigo_float": 1046, "codigo_ej": ["2021.04090", "2021.0409"], "latas_con_les": 0, "n_latas": 1026, "years": [{"a": 2021, "n": 729, "m0": 10, "m1": 12}, {"a": 2022, "n": 2516, "m0": 1, "m1": 12}, {"a": 2023, "n": 2052, "m0": 1, "m1": 12}, {"a": 2024, "n": 1856, "m0": 1, "m1": 12}, {"a": 2025, "n": 2062, "m0": 1, "m1": 12}, {"a": 2026, "n": 1193, "m0": 1, "m1": 7}]}, "atipicos": {"box": [{"var": "lesionados", "u": "personas", "n": 10408, "min": 0.0, "q1": 1.0, "med": 1.0, "q3": 1.0, "max": 22.0, "iqr": 0.0, "li": 1.0, "ls": 1.0, "wl": 1.0, "wh": 1.0, "nout": 4067, "pout": 0.39075710991544965, "vals": [0, 2, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15, 16, 19, 22], "mean": 0.9381245196003074, "sd": 0.8249352284424843}, {"var": "victimas_fatales", "u": "personas", "n": 10408, "min": 0.0, "q1": 0.0, "med": 0.0, "q3": 0.0, "max": 3.0, "iqr": 0.0, "li": 0.0, "ls": 0.0, "wl": 0.0, "wh": 0.0, "nout": 303, "pout": 0.029112221368178325, "vals": [1, 2, 3], "mean": 0.03132205995388163, "sd": 0.1874789654656649}, {"var": "abscisa", "u": "m", "n": 10408, "min": 0.0, "q1": 7100.0, "med": 14020.0, "q3": 26900.0, "max": 50700.0, "iqr": 19800.0, "li": -22600.0, "ls": 56600.0, "wl": 0.0, "wh": 50700.0, "nout": 0, "pout": 0.0, "vals": [], "mean": 17497.156322059953, "sd": 12780.833489763447}, {"var": "latitud", "u": "°", "n": 10387, "min": 5.978574106938927, "q1": 6.120735789499022, "med": 6.183298905744668, "q3": 6.292918386499791, "max": 6.329891646184608, "iqr": 0.1721825970007682, "li": 5.86246189399787, "ls": 6.551192282000943, "wl": 5.978574106938927, "wh": 6.329891646184608, "nout": 0, "pout": 0.0, "vals": [], "mean": 6.195481986658122, "sd": 0.09586757240211997}, {"var": "longitud", "u": "°", "n": 10387, "min": -75.55663694716176, "q1": -75.48474991020646, "med": -75.43722783538655, "q3": -75.39189585224705, "max": -75.24477711096927, "iqr": 0.09285405795941415, "li": -75.62403099714558, "ls": -75.25261476530792, "wl": -75.55663694716176, "wh": -75.25272324805815, "nout": 21, "pout": 0.0020217579666891305, "vals": [-75.2522, -75.2519, -75.2505, -75.2473, -75.247, -75.2465, -75.2461, -75.246, -75.2459, -75.2458, -75.2456, -75.2455, -75.2449, -75.2448], "mean": -75.43759098698604, "sd": 0.05998890605239332}, {"var": "hora (decimal)", "u": "h", "n": 10408, "min": 0.006944444444444444, "q1": 8.042777777777777, "med": 13.659583333333334, "q3": 17.6875, "max": 23.996944444444445, "iqr": 9.644722222222223, "li": -6.4243055555555575, "ls": 32.154583333333335, "wl": 0.006944444444444444, "wh": 23.996944444444445, "nout": 0, "pout": 0.0, "vals": [], "mean": 13.072933614100263, "sd": 5.752190800975285}], "abs_via": [{"via": "Don Diego - Marinilla", "n": 835, "min": 0, "q1": 4420.0, "med": 8020.0, "q3": 11700.0, "max": 21399}, {"via": "El Santuario - Caño Alegre", "n": 52, "min": 0, "q1": 1150.0, "med": 1880.0, "q3": 2752.5, "max": 2900}, {"via": "Fuera de la concesión", "n": 21, "min": 0, "q1": 0.0, "med": 0.0, "q3": 9600.0, "max": 40640}, {"via": "La Ceja - Rionegro", "n": 831, "min": 100, "q1": 4025.0, "med": 7000.0, "q3": 11090.0, "max": 16160}, {"via": "La Fe - El Retiro", "n": 60, "min": 0, "q1": 890.0, "med": 1270.0, "q3": 2100.0, "max": 3510}, {"via": "Medellín - El Santuario", "n": 5478, "min": 0, "q1": 10200.0, "med": 20600.0, "q3": 32700.0, "max": 50700}, {"via": "Palmas - La Unión", "n": 1550, "min": 10460, "q1": 18000.0, "med": 24340.0, "q3": 32850.0, "max": 48442}, {"via": "Rionegro - El Carmen de Viboral", "n": 250, "min": 0, "q1": 1852.5, "med": 3845.0, "q3": 5960.0, "max": 8250}, {"via": "T Aeropuerto - Llanogrande", "n": 1295, "min": 0, "q1": 4960.0, "med": 8680.0, "q3": 11260.0, "max": 15900}, {"via": "Variante La Ceja", "n": 7, "min": 80, "q1": 200.0, "med": 330.0, "q3": 380.0, "max": 730}, {"via": "Variante Yegüerizo", "n": 29, "min": 40, "q1": 450.0, "med": 850.0, "q3": 1000.0, "max": 1320}], "top_les": [["17/12/2021", "09:43:49", "Medellín - El Santuario", "Volcamiento", "22", "0"], ["27/2/2023", "18:42:25", "Medellín - El Santuario", "Colisión", "19", "3"], ["15/6/2026", "18:02:28", "Medellín - El Santuario", "Colisión con objeto fijo", "16", "0"], ["27/3/2025", "10:46:33", "Medellín - El Santuario", "Colisión", "15", "0"], ["23/9/2022", "10:22:20", "Medellín - El Santuario", "Colisión", "14", "1"], ["28/11/2023", "14:52:06", "Medellín - El Santuario", "Colisión con objeto fijo", "13", "0"], ["28/1/2023", "07:12:42", "Medellín - El Santuario", "Colisión", "10", "0"], ["13/1/2025", "17:47:51", "T Aeropuerto - Llanogrande", "Colisión", "9", "0"]], "dist": {"les": {"0": 2584, "1": 6341, "2": 1227, "3": 181, "4": 45, "5": 11, "6": 8, "8": 2, "9": 2, "10": 1, "13": 1, "14": 1, "15": 1, "16": 1, "19": 1, "22": 1}, "fat": {"0": 10105, "1": 282, "2": 19, "3": 2}}}, "distrib": {"tipo": [["Colisión", 4463], ["Caída de motociclista", 1742], ["Colisión con objeto fijo", 1577], ["Colisión solo latas", 1026], ["Atropellamiento", 552], ["Volcamiento", 298], ["Salida de vehículo", 285], ["Colisión con semoviente", 173], ["Caída de ciclista", 138], ["Caída de ocupante", 43], ["Vehículo incinerado", 40], ["Caída de árbol que ocasiona daños", 30], ["Caída de piedras que ocasiona daños", 27], ["Derrumbe que ocasiona daños", 6], ["Caída de carga que ocasiona daños", 5], ["Caída de patineta", 2], ["Caída de poste de energía que ocasiona daños", 1]], "via": [["Medellín - El Santuario", 5478], ["Palmas - La Unión", 1550], ["T Aeropuerto - Llanogrande", 1295], ["Don Diego - Marinilla", 835], ["La Ceja - Rionegro", 831], ["Rionegro - El Carmen de Viboral", 250], ["La Fe - El Retiro", 60], ["El Santuario - Caño Alegre", 52], ["Variante Yegüerizo", 29], ["Fuera de la concesión", 21], ["Variante La Ceja", 7]], "sentido": [["Santuario - Medellin", 2674], ["Medellin - Santuario", 2606], ["Palmas - La Unión", 753], ["T Aeropuerto - Llanogrande", 700], ["La Unión - Palmas", 651], ["Ambos", 559], ["Llanogrande - T Aeropuerto", 519], ["La Ceja - Rionegro", 434], ["Don Diego - Marinilla", 427], ["Rionegro - La Ceja", 349], ["Marinilla - Don Diego", 337], ["Rionegro - Carmen del Viboral", 126], ["Carmen del Viboral - Rionegro", 92], ["(nulo)", 41], ["Variante Yegüerizo", 29], ["La Fe - El Retiro", 28], ["El Retiro - La Fe", 27], ["Santuario - Caño Alegre", 23], ["Caño Alegre - Santuario", 15], ["Llanogrande - Guarne", 9], ["Variante La Ceja", 7], ["Guarne - Llanogrande", 2]], "hora": [164, 172, 141, 118, 151, 402, 690, 737, 537, 414, 441, 431, 461, 538, 600, 608, 648, 794, 598, 538, 396, 352, 267, 210], "dia": [1555, 1424, 1340, 1419, 1449, 1675, 1546], "mes": [897, 814, 918, 893, 907, 882, 968, 691, 724, 947, 833, 934], "anio": [[2021, 729], [2022, 2516], [2023, 2052], [2024, 1856], [2025, 2062], [2026, 1193]], "grav": [["Con lesionados", 7729], ["Solo daños", 2376], ["Fatal", 303]], "mensual": [["2021-10", 268], ["2021-11", 213], ["2021-12", 248], ["2022-01", 220], ["2022-02", 209], ["2022-03", 218], ["2022-04", 230], ["2022-05", 252], ["2022-06", 232], ["2022-07", 251], ["2022-08", 191], ["2022-09", 193], ["2022-10", 182], ["2022-11", 176], ["2022-12", 162], ["2023-01", 178], ["2023-02", 177], ["2023-03", 153], ["2023-04", 164], ["2023-05", 176], ["2023-06", 170], ["2023-07", 172], ["2023-08", 165], ["2023-09", 174], ["2023-10", 177], ["2023-11", 160], ["2023-12", 186], ["2024-01", 166], ["2024-02", 146], ["2024-03", 191], ["2024-04", 157], ["2024-05", 138], ["2024-06", 128], ["2024-07", 153], ["2024-08", 147], ["2024-09", 169], ["2024-10", 145], ["2024-11", 148], ["2024-12", 168], ["2025-01", 165], ["2025-02", 144], ["2025-03", 188], ["2025-04", 155], ["2025-05", 165], ["2025-06", 173], ["2025-07", 215], ["2025-08", 188], ["2025-09", 188], ["2025-10", 175], ["2025-11", 136], ["2025-12", 170], ["2026-01", 168], ["2026-02", 138], ["2026-03", 168], ["2026-04", 187], ["2026-05", 176], ["2026-06", 179], ["2026-07", 177]]}, "grupos": {"via": [["Medellín - El Santuario", 5478, 0.7329, 0.0354, 0.915], ["Palmas - La Unión", 1550, 0.731, 0.0181, 0.914], ["T Aeropuerto - Llanogrande", 1295, 0.8154, 0.0232, 1.024], ["Don Diego - Marinilla", 835, 0.7401, 0.0228, 0.851], ["La Ceja - Rionegro", 831, 0.8255, 0.0181, 1.065], ["Rionegro - El Carmen de Viboral", 250, 0.824, 0.032, 1.048], ["La Fe - El Retiro", 60, 0.7167, 0.0, 0.833], ["El Santuario - Caño Alegre", 52, 0.6923, 0.1346, 1.019], ["Variante Yegüerizo", 29, 0.7931, 0.069, 1.276], ["Fuera de la concesión", 21, 0.0476, 0.0, 0.048], ["Variante La Ceja", 7, 1.0, 0.0, 1.571]], "tipo": [["Colisión", 4463, 0.9812, 0.026, 1.275], ["Caída de motociclista", 1742, 0.9937, 0.004, 1.106], ["Colisión con objeto fijo", 1577, 0.4553, 0.0539, 0.575], ["Colisión solo latas", 1026, 0.0, 0.0, 0.0], ["Atropellamiento", 552, 0.9058, 0.1431, 1.176], ["Volcamiento", 298, 0.2013, 0.0067, 0.322], ["Salida de vehículo", 285, 0.3825, 0.0246, 0.474], ["Colisión con semoviente", 173, 0.6936, 0.0173, 0.803], ["Caída de ciclista", 138, 0.9783, 0.0072, 1.029], ["Caída de ocupante", 43, 0.9535, 0.0698, 1.023], ["Vehículo incinerado", 40, 0.1, 0.0, 0.1], ["Caída de árbol que ocasiona daños", 30, 0.4667, 0.0, 0.6], ["Caída de piedras que ocasiona daños", 27, 0.1852, 0.0, 0.185], ["Derrumbe que ocasiona daños", 6, 0.3333, 0.0, 0.333], ["Caída de carga que ocasiona daños", 5, 0.8, 0.0, 0.8], ["Caída de patineta", 2, 1.0, 0.0, 1.0], ["Caída de poste de energía que ocasiona daños", 1, 0.0, 0.0, 0.0]], "tipo_grupo": [["Colisión", 5662, 0.7946, 0.021, 1.03], ["Caída moto/bici", 1882, 0.9926, 0.0043, 1.1], ["Objeto fijo", 1577, 0.4553, 0.0539, 0.575], ["Volcamiento/salida", 583, 0.2899, 0.0154, 0.396], ["Atropello", 552, 0.9058, 0.1431, 1.176], ["Otros", 152, 0.4605, 0.0197, 0.507]], "map_tipo": [["Colisión", "Colisión", 4463], ["Caída de motociclista", "Caída moto/bici", 1742], ["Colisión con objeto fijo", "Objeto fijo", 1577], ["Colisión solo latas", "Colisión", 1026], ["Atropellamiento", "Atropello", 552], ["Volcamiento", "Volcamiento/salida", 298], ["Salida de vehículo", "Volcamiento/salida", 285], ["Colisión con semoviente", "Colisión", 173], ["Caída de ciclista", "Caída moto/bici", 138], ["Caída de ocupante", "Otros", 43], ["Vehículo incinerado", "Otros", 40], ["Caída de árbol que ocasiona daños", "Otros", 30], ["Caída de piedras que ocasiona daños", "Otros", 27], ["Derrumbe que ocasiona daños", "Otros", 6], ["Caída de carga que ocasiona daños", "Otros", 5], ["Caída de patineta", "Caída moto/bici", 2], ["Caída de poste de energía que ocasiona daños", "Otros", 1]], "dia": [["Lunes", 1555, 0.7434, 0.0367, 0.941], ["Martes", 1424, 0.7493, 0.0274, 0.886], ["Miércoles", 1340, 0.7455, 0.0291, 0.902], ["Jueves", 1419, 0.7442, 0.0275, 0.927], ["Viernes", 1449, 0.7633, 0.0221, 0.956], ["Sábado", 1675, 0.7731, 0.0203, 0.958], ["Domingo", 1546, 0.7406, 0.0408, 0.986]], "hora": [["0.0", 164, 0.5671, 0.0183, 0.726], ["1.0", 172, 0.5814, 0.064, 0.698], ["2.0", 141, 0.5035, 0.0213, 0.638], ["3.0", 118, 0.5085, 0.0593, 0.669], ["4.0", 151, 0.457, 0.053, 0.556], ["5.0", 402, 0.7637, 0.0448, 0.95], ["6.0", 690, 0.7725, 0.0377, 0.954], ["7.0", 737, 0.806, 0.0271, 0.984], ["8.0", 537, 0.7877, 0.0242, 0.935], ["9.0", 414, 0.7705, 0.0193, 0.957], ["10.0", 441, 0.737, 0.0272, 0.921], ["11.0", 431, 0.7193, 0.0186, 0.87], ["12.0", 461, 0.7397, 0.0282, 0.902], ["13.0", 538, 0.7472, 0.0112, 0.972], ["14.0", 600, 0.7233, 0.03, 0.915], ["15.0", 608, 0.7549, 0.0197, 0.914], ["16.0", 648, 0.7978, 0.0216, 0.994], ["17.0", 794, 0.8237, 0.0277, 1.053], ["18.0", 598, 0.8043, 0.0368, 1.045], ["19.0", 538, 0.8123, 0.0242, 1.058], ["20.0", 396, 0.7753, 0.0202, 0.924], ["21.0", 352, 0.7727, 0.0341, 1.003], ["22.0", 267, 0.6966, 0.0599, 0.846], ["23.0", 210, 0.619, 0.0476, 0.786]], "heat": [[20, 31, 16, 19, 12, 87, 113, 129, 86, 64, 73, 63, 56, 77, 85, 78, 97, 125, 90, 70, 52, 47, 38, 27], [23, 12, 9, 7, 14, 58, 124, 129, 83, 57, 43, 64, 57, 76, 104, 75, 78, 104, 81, 69, 64, 45, 25, 23], [10, 18, 10, 7, 15, 55, 103, 113, 81, 51, 67, 54, 64, 71, 79, 78, 81, 119, 80, 66, 35, 29, 37, 17], [26, 20, 7, 13, 19, 53, 100, 131, 78, 53, 51, 53, 65, 71, 87, 85, 93, 116, 73, 61, 58, 48, 33, 25], [21, 19, 10, 11, 16, 54, 109, 109, 74, 69, 62, 45, 63, 50, 68, 96, 97, 133, 99, 67, 50, 58, 35, 34], [21, 21, 40, 27, 22, 54, 87, 82, 72, 68, 72, 81, 92, 112, 104, 101, 114, 106, 87, 88, 72, 57, 46, 49], [43, 51, 49, 34, 53, 41, 54, 44, 63, 52, 73, 71, 64, 81, 73, 95, 88, 91, 88, 117, 65, 68, 53, 35]], "heat_her": [[0.6, 0.581, 0.562, 0.526, null, 0.747, 0.788, 0.829, 0.721, 0.656, 0.671, 0.683, 0.821, 0.74, 0.718, 0.782, 0.763, 0.784, 0.8, 0.829, 0.75, 0.723, 0.711, 0.63], [0.565, null, null, null, null, 0.759, 0.79, 0.845, 0.771, 0.789, 0.814, 0.656, 0.579, 0.776, 0.731, 0.72, 0.782, 0.798, 0.827, 0.797, 0.734, 0.756, 0.6, 0.565], [null, 0.556, null, null, 0.6, 0.873, 0.854, 0.743, 0.765, 0.745, 0.716, 0.648, 0.734, 0.634, 0.646, 0.744, 0.778, 0.857, 0.762, 0.803, 0.8, 0.724, 0.703, 0.588], [0.385, 0.45, null, null, 0.421, 0.811, 0.84, 0.817, 0.769, 0.736, 0.706, 0.679, 0.646, 0.676, 0.655, 0.706, 0.817, 0.793, 0.836, 0.852, 0.793, 0.812, 0.758, 0.72], [0.571, 0.526, null, null, 0.438, 0.778, 0.706, 0.789, 0.77, 0.812, 0.71, 0.822, 0.698, 0.8, 0.779, 0.76, 0.825, 0.85, 0.788, 0.806, 0.82, 0.81, 0.714, 0.706], [0.762, 0.476, 0.45, 0.444, 0.591, 0.778, 0.77, 0.78, 0.875, 0.824, 0.792, 0.741, 0.88, 0.812, 0.817, 0.762, 0.816, 0.811, 0.747, 0.818, 0.847, 0.789, 0.739, 0.551], [0.628, 0.745, 0.571, 0.618, 0.396, 0.561, 0.556, 0.841, 0.873, 0.827, 0.767, 0.803, 0.75, 0.765, 0.699, 0.8, 0.795, 0.879, 0.875, 0.795, 0.692, 0.765, 0.642, 0.6]], "base_her": 0.7517, "base_fat": 0.0291, "franjas": [["Noche (18–6 h)", 3509, 0.7162, 0.0373], ["Día (6–18 h)", 6899, 0.7698, 0.0249], ["Fin de semana", 3221, 0.7575, 0.0301], ["Entre semana", 7187, 0.7491, 0.0287]], "cramer": [["tipo (17 clases)", 0.798, 0.189, true], ["tipo agrupado (6)", 0.459, 0.183, true], ["hora", 0.173, 0.068, true], ["vía", 0.113, 0.066, true], ["sentido", 0.109, 0.101, true], ["año", 0.108, 0.023, true], ["mes", 0.033, 0.039, false], ["día de la semana", 0.027, 0.042, false]], "spear": {"vars": ["abscisa", "latitud", "longitud", "hora", "mes", "año", "lesionados", "víctimas fatales"], "m": [[1.0, -0.15, 0.46, 0.0, -0.01, 0.04, 0.01, 0.02], [-0.15, 1.0, -0.47, -0.01, 0.0, 0.01, -0.06, 0.02], [0.46, -0.47, 1.0, 0.01, -0.01, 0.01, 0.09, 0.03], [0.0, -0.01, 0.01, 1.0, 0.02, -0.01, 0.07, -0.01], [-0.01, 0.0, -0.01, 0.02, 1.0, -0.24, -0.01, 0.01], [0.04, 0.01, 0.01, -0.01, -0.24, 1.0, 0.05, 0.02], [0.01, -0.06, 0.09, 0.07, -0.01, 0.05, 1.0, -0.15], [0.02, 0.02, 0.03, -0.01, 0.01, 0.02, -0.15, 1.0]]}}};
+const C = {azul:"#2f5d8a",verde:"#3c8d5a",naranja:"#d9822b",rojo:"#c0392b",gris:"#b8b3a8",ink:"#1f2933",muted:"#6b7280",line:"#e5e1d8",morado:"#7a5aa6"};
+const GC = {"Identificación":"#8a8478","Tiempo":C.azul,"Lugar":C.verde,"Evento":C.morado,"Resultado":C.rojo};
+const NS = "http://www.w3.org/2000/svg";
+const ent = x => Math.round(x).toLocaleString("es-CO");
+const dec = (x, d = 2) => Number(x).toLocaleString("es-CO", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = (x, d = 1) => dec(x * 100, d) + " %";
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, a = {}) { const t = el("text", {x, y, ...a}, p); if (a.fill) t.style.fill = a.fill; t.textContent = s; return t; }
+function limpiar(v) { while (v.firstChild) v.removeChild(v.firstChild); }
+const tip = $("tip");
+function hov(e, h) { e.addEventListener("mousemove", v => { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = (v.clientX + 12) + "px"; tip.style.top = (v.clientY + 12) + "px"; }); e.addEventListener("mouseleave", () => tip.style.opacity = 0); }
+const tope = m => { const p = Math.pow(10, Math.floor(Math.log10(m))); for (const k of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * p >= m) return k * p; return 10 * p; };
+
+// barras horizontales
+function barrasH(svg, etq, val, {fmt = ent, col = () => C.azul, ml = 230, fila = 26, ancho = null, tips} = {}) {
+  limpiar(svg); const W = ancho || +svg.getAttribute("viewBox").split(" ")[2], n = val.length, mt = 8, h = n * fila, w = W - ml - 70, mx = tope(Math.max(...val));
+  svg.setAttribute("viewBox", `0 0 ${W} ${h + mt + 26}`);
+  const X = v => ml + w * v / mx, g = el("g", {class: "eje"}, svg);
+  for (let i = 0; i <= 4; i++) { const v = mx * i / 4; el("line", {x1: X(v), x2: X(v), y1: mt, y2: mt + h}, g); tx(g, X(v), mt + h + 16, fmt(v), {"text-anchor": "middle"}); }
+  val.forEach((v, i) => { const y = mt + i * fila;
+    const r = el("rect", {x: ml, y: y + fila * .16, width: Math.max(1, X(v) - ml), height: fila * .68, rx: 3, fill: col(i)}, svg);
+    tx(svg, ml - 8, y + fila * .64, etq[i], {"text-anchor": "end", "font-size": 12});
+    tx(svg, X(v) + 6, y + fila * .64, fmt(v), {"font-size": 11.5, "font-weight": 600});
+    hov(r, tips ? tips[i] : `<b>${esc(etq[i])}</b><br>${fmt(v)}`); });
+}
+// columnas verticales
+function columnas(svg, etq, val, {fmt = ent, col = () => C.azul, mb = 40, linea, lineaFmt, lineaEtq, tips} = {}) {
+  limpiar(svg); const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number), ml = 54, mr = linea ? 56 : 14, mt = 14, w = W - ml - mr, h = H - mt - mb, n = val.length, mx = tope(Math.max(...val));
+  const bw = w / n, Y = v => mt + h - h * v / mx, g = el("g", {class: "eje"}, svg);
+  for (let i = 0; i <= 4; i++) { const v = mx * i / 4; el("line", {x1: ml, x2: ml + w, y1: Y(v), y2: Y(v)}, g); tx(g, ml - 6, Y(v) + 4, fmt(v), {"text-anchor": "end"}); }
+  val.forEach((v, i) => { const x = ml + i * bw;
+    const r = el("rect", {x: x + bw * .14, y: Y(v), width: bw * .72, height: mt + h - Y(v), rx: 2, fill: col(i)}, svg);
+    if (n <= 31 || i % Math.ceil(n / 24) === 0) tx(g, x + bw / 2, mt + h + 15, etq[i], {"text-anchor": "middle"});
+    hov(r, tips ? tips[i] : `<b>${esc(etq[i])}</b><br>${fmt(v)} accidentes`); });
+  if (linea) {
+    const mn = Math.min(...linea.filter(v => v != null)) , mxl = Math.max(...linea.filter(v => v != null)), lo = Math.floor(mn * 10) / 10, hi = Math.ceil(mxl * 10) / 10;
+    const Y2 = v => mt + h - h * (v - lo) / (hi - lo);
+    for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; tx(g, ml + w + 6, Y2(v) + 4, lineaFmt(v), {"text-anchor": "start", fill: C.naranja}); }
+    el("polyline", {points: linea.map((v, i) => `${ml + i * bw + bw / 2},${Y2(v)}`).join(" "), fill: "none", stroke: C.naranja, "stroke-width": 2.5}, svg);
+    linea.forEach((v, i) => { const c = el("circle", {cx: ml + i * bw + bw / 2, cy: Y2(v), r: 4, fill: C.naranja, stroke: "#fff", "stroke-width": 1.5}, svg); hov(c, `<b>${esc(etq[i])}</b><br>${lineaEtq}: ${lineaFmt(v)}`); });
+  }
+}
+
+// ---------------- EDA 1 · calidad
+const Q = E.calidad, cols = Q.cols;
+const nulosTot = cols.reduce((a, c) => a + c.nulos, 0);
+$("e-kpis").innerHTML = [[ent(Q.n), "registros (accidentes)"], [Q.ncol, "columnas"], ["oct 2021 – jul 2026", "periodo cubierto"],
+  [ent(nulosTot), `celdas vacías (${pc(nulosTot / (Q.n * Q.ncol), 2)} del total)`], [Q.dup_full, "filas duplicadas"]]
+  .map(([v, l]) => `<div class="card"><b>${v}</b><span>${l}</span></div>`).join("");
+const ROL = {"Identificación": "Solo identifican el registro. No se usan para modelar.", "Tiempo": "Cuándo ocurrió. De aquí salen hora, día, mes, noche…",
+  "Lugar": "Dónde ocurrió. Vía, sentido, punto y coordenadas.", "Evento": "Qué pasó. Se conoce al recibir el reporte.", "Resultado": "Qué consecuencias tuvo. De aquí salen las variables objetivo."};
+$("e-grupos").innerHTML = Object.keys(GC).map(g => `<div class="gr" style="--gc:${GC[g]}"><h4>${g}</h4>${cols.filter(c => c.grupo === g).map(c => `<code>${c.col}</code>`).join("")}<p>${ROL[g]}</p></div>`).join("");
+$("e-cols").innerHTML = `<thead><tr><th>Columna</th><th>Grupo</th><th>Tipo en pandas</th><th>Naturaleza</th><th class="n">No nulos</th><th class="n">Nulos</th><th class="n">Únicos</th><th>Ejemplo</th><th>Descripción</th></tr></thead><tbody>` +
+  cols.map(c => `<tr><td><b>${c.col}</b></td><td><span class="chip" style="--gc:${GC[c.grupo]}">${c.grupo}</span></td><td><code>${c.dtype}</code></td><td>${c.nat}</td>
+    <td class="n">${ent(Q.n - c.nulos)}</td><td class="n">${c.nulos ? `${ent(c.nulos)} (${pc(c.nulos / Q.n, 2)})` : "0"}</td><td class="n">${ent(c.unicos)}</td><td><code>${esc(c.ej)}</code></td><td>${c.desc}</td></tr>`).join("") + "</tbody>";
+$("e-codigo").innerHTML = `<b>Ojo con <code>codigo</code>:</b> pandas lo lee como número decimal y le quita los ceros finales: <code>"${Q.codigo_ej[0]}"</code> se convierte en <code>${Q.codigo_ej[1]}</code>. Esto afecta a ${ent(Q.codigo_float)} registros. Si se necesita el código, hay que leerlo como texto: <code>pd.read_csv(..., dtype={"codigo": str})</code>. Igual que <code>fecha</code> y <code>hora</code>, que llegan como texto y hay que convertirlas con <code>pd.to_datetime</code>.`;
+const nul = cols.filter(c => c.nulos).sort((a, b) => b.nulos - a.nulos);
+barrasH($("e-nulos"), nul.map(c => c.col), nul.map(c => c.nulos), {ml: 110, fila: 34, fmt: v => ent(v), col: () => C.naranja,
+  tips: nul.map(c => `<b>${c.col}</b><br>${ent(c.nulos)} nulos (${pc(c.nulos / Q.n, 2)})`)});
+$("e-nulos-txt").innerHTML = `Solo 3 de las 12 columnas tienen vacíos, y en ninguna pasan del 0,4 %. Los ${Q.sin_coord_fuera} registros sin latitud ni longitud son exactamente los <b>${Q.fuera} accidentes "Fuera de la concesión"</b>. <b>Tratamiento:</b> <code>sentido</code> vacío → categoría "Sin dato"; coordenadas vacías → mediana (o excluirlos de los análisis espaciales).`;
+const CK = [["Filas duplicadas completas", Q.dup_full, "Ninguna fila se repite."],
+  ["<code>id</code> repetidos", Q.dup_id, "Identificador único."], ["<code>codigo</code> repetidos", Q.dup_cod, "Código único."],
+  ["Mismo accidente con otro <code>id</code>", Q.dup_evento, "Comparando todas las columnas menos <code>id</code> y <code>codigo</code>."],
+  ["Fechas u horas que no se pueden leer", Q.bad_fecha + Q.bad_hora, "Todas cumplen d/m/aaaa y hh:mm:ss."],
+  ["Valores negativos (lesionados, víctimas, abscisa)", Q.neg, "Sin valores imposibles."],
+  ["Accidentes con víctimas fatales y 0 lesionados", Q.fatal_sin_les, `${ent(Q.fatal_sin_les)} de ${ent(Q.n_fatal)} accidentes fatales. <b>lesionados</b> no cuenta a los fallecidos: "¿hubo heridos?" y "¿hubo víctimas?" son preguntas distintas.`, true],
+  ["\"Colisión solo latas\" con lesionados", Q.latas_con_les, `0 de ${ent(Q.n_latas)}: el tipo ya revela el resultado (fuga de información).`, true]];
+$("e-checks").innerHTML = `<thead><tr><th>Revisión</th><th class="n">Casos</th><th>Comentario</th></tr></thead><tbody>` +
+  CK.map(([r, n, c, aviso]) => `<tr><td>${r}</td><td class="n"><span class="ck ${aviso ? "no" : "si"}">${aviso ? "⚠ " : "✓ "}${ent(n)}</span></td><td>${c}</td></tr>`).join("") + "</tbody>";
+const MESN = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+columnas($("e-anios"), Q.years.map(y => String(y.a)), Q.years.map(y => y.n), {col: i => (Q.years[i].m1 - Q.years[i].m0 < 11) ? C.gris : C.azul,
+  tips: Q.years.map(y => `<b>${y.a}</b><br>${ent(y.n)} accidentes<br>${MESN[y.m0 - 1]}–${MESN[y.m1 - 1]} (${y.m1 - y.m0 + 1} meses)<br>${ent(y.n / (y.m1 - y.m0 + 1))} por mes`)});
+
+// ---------------- EDA 2 · atípicos
+const A = E.atipicos;
+const fv = (b, v) => b.u === "°" ? dec(v, 4) : b.u === "m" ? ent(v) : b.u === "h" ? dec(v, 2) : dec(v, v % 1 ? 1 : 0);
+$("e-iqr").innerHTML = `<thead><tr><th>Variable</th><th class="n">Mín.</th><th class="n">Q1</th><th class="n">Mediana</th><th class="n">Q3</th><th class="n">Máx.</th><th class="n">IQR</th><th class="n">Límite inferior</th><th class="n">Límite superior</th><th class="n">Atípicos</th></tr></thead><tbody>` +
+  A.box.map(b => `<tr><td><b>${b.var}</b> <small style="color:var(--muted)">${b.u}</small></td>${[b.min, b.q1, b.med, b.q3, b.max, b.iqr, b.li, b.ls].map(v => `<td class="n">${fv(b, v)}</td>`).join("")}
+    <td class="n"><b>${ent(b.nout)}</b> (${pc(b.pout)})<span class="mini" style="width:${Math.max(2, b.pout * 120)}px"></span></td></tr>`).join("") + "</tbody>";
+const cajas = $("e-cajas");
+A.box.forEach(b => {
+  const d = document.createElement("div"); d.innerHTML = `<div style="font-weight:600;margin:12px 0 2px">${b.var} <small style="color:var(--muted);font-weight:400">· ${ent(b.nout)} atípicos</small></div>`;
+  const v = el("svg", {viewBox: "0 0 420 92"}); d.appendChild(v); cajas.appendChild(d);
+  const lo = Math.min(b.min, b.li), hi = Math.max(b.max, b.ls), pad = (hi - lo) * .03 || 1, X = x => 14 + 392 * (x - (lo - pad)) / ((hi + pad) - (lo - pad)), yc = 36;
+  const g = el("g", {class: "eje"}, v);
+  for (let i = 0; i <= 4; i++) { const x = lo + (hi - lo) * i / 4; tx(g, X(x), 84, fv(b, x), {"text-anchor": "middle"}); }
+  if (b.li === b.ls) { el("line", {x1: X(b.li), x2: X(b.li), y1: 8, y2: 64, stroke: C.rojo, "stroke-dasharray": "4 3"}, v); tx(v, X(b.li) + 3, 8, "límites inf. = sup.", {"font-size": 9.5, fill: C.rojo}); }
+  else [b.li, b.ls].forEach((l, i) => { if (l >= lo && l <= hi) { el("line", {x1: X(l), x2: X(l), y1: 8, y2: 64, stroke: C.rojo, "stroke-dasharray": "4 3"}, v); tx(v, X(l) + (i ? -3 : 3), 8, i ? "lím. sup." : "lím. inf.", {"font-size": 9.5, fill: C.rojo, "text-anchor": i ? "end" : "start"}); } });
+  el("line", {x1: X(b.wl), x2: X(b.q1), y1: yc, y2: yc, stroke: C.ink}, v); el("line", {x1: X(b.q3), x2: X(b.wh), y1: yc, y2: yc, stroke: C.ink}, v);
+  [b.wl, b.wh].forEach(w => el("line", {x1: X(w), x2: X(w), y1: yc - 9, y2: yc + 9, stroke: C.ink}, v));
+  const r = el("rect", {x: X(b.q1), y: yc - 15, width: Math.max(2, X(b.q3) - X(b.q1)), height: 30, fill: "#dbe6f1", stroke: C.azul, "stroke-width": 1.5, rx: 3}, v);
+  el("line", {x1: X(b.med), x2: X(b.med), y1: yc - 15, y2: yc + 15, stroke: C.azul, "stroke-width": 3}, v);
+  hov(r, `<b>${b.var}</b><br>Q1 ${fv(b, b.q1)} · mediana ${fv(b, b.med)} · Q3 ${fv(b, b.q3)}`);
+  b.vals.forEach((o, i) => el("circle", {cx: X(o), cy: yc + ((i % 5) - 2) * 3, r: 3.2, fill: C.rojo, "fill-opacity": .55}, v));
+});
+const dl = A.dist.les, kl = Object.keys(dl);
+columnas($("e-les"), kl, kl.map(k => dl[k]), {col: k => kl[k] === "1" ? C.azul : C.naranja});
+const bl = A.box[0], bf = A.box[1];
+$("e-les-txt").innerHTML = `Q1 = Q3 = 1, así que el IQR es <b>0</b> y Tukey marca como atípico todo lo que no sea exactamente 1 lesionado (${pc(bl.pout)} de los datos). <b>El criterio IQR no sirve para conteos tan concentrados.</b> Mirando la distribución: ${ent(Object.entries(dl).filter(([k]) => +k >= 5).reduce((a, [, v]) => a + v, 0))} accidentes tienen 5 o más lesionados (máximo ${bl.max}). Son reales y se conservan.`;
+const df_ = A.dist.fat, kf = Object.keys(df_);
+columnas($("e-fat"), kf, kf.map(k => df_[k]), {col: k => kf[k] === "0" ? C.azul : C.rojo});
+$("e-fat-txt").innerHTML = `Q1 = Q3 = 0: cada accidente fatal queda "atípico" (${ent(bf.nout)}, ${pc(bf.pout)}). Pero son justamente los casos que más interesa predecir: <b>nunca se eliminan</b>. Es un problema de <b>desbalance</b>, no de atípicos.`;
+$("e-top").innerHTML = `<thead><tr><th>Fecha</th><th>Hora</th><th>Vía</th><th>Tipo</th><th class="n">Lesionados</th><th class="n">Víctimas fatales</th></tr></thead><tbody>` +
+  A.top_les.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n"><b>${r[4]}</b></td><td class="n">${r[5]}</td></tr>`).join("") + "</tbody>";
+// abscisa por vía (rango y caja)
+{ const v = $("e-absvia"), av = [...A.abs_via].sort((a, b) => b.n - a.n), ml = 230, W = 900, fila = 34, mt = 10, h = av.length * fila, w = W - ml - 30, mx = tope(Math.max(...av.map(a => a.max)));
+  v.setAttribute("viewBox", `0 0 ${W} ${h + mt + 30}`); const X = x => ml + w * x / mx, g = el("g", {class: "eje"}, v);
+  for (let i = 0; i <= 5; i++) { const x = mx * i / 5; el("line", {x1: X(x), x2: X(x), y1: mt, y2: mt + h}, g); tx(g, X(x), mt + h + 16, ent(x / 1000) + " km", {"text-anchor": "middle"}); }
+  av.forEach((a, i) => { const y = mt + i * fila + fila / 2;
+    tx(v, ml - 8, y + 4, `${a.via} (${ent(a.n)})`, {"text-anchor": "end", "font-size": 12});
+    el("line", {x1: X(a.min), x2: X(a.max), y1: y, y2: y, stroke: C.gris, "stroke-width": 2}, v);
+    const r = el("rect", {x: X(a.q1), y: y - 9, width: Math.max(2, X(a.q3) - X(a.q1)), height: 18, fill: "#dbe6f1", stroke: C.azul, rx: 3}, v);
+    el("line", {x1: X(a.med), x2: X(a.med), y1: y - 9, y2: y + 9, stroke: C.azul, "stroke-width": 2.5}, v);
+    hov(r, `<b>${a.via}</b><br>${ent(a.n)} accidentes<br>abscisa de ${ent(a.min)} a ${ent(a.max)} m<br>mediana ${ent(a.med)} m`); }); }
+$("e-abs-txt").innerHTML = `La abscisa no tiene atípicos globales, pero tiene sentido revisarla <b>por vía</b>, porque cada vía tiene su propia longitud. Los rangos son coherentes: Medellín – El Santuario llega a 50,7 km y Palmas – La Unión empieza en el km 10,5 de su trazado. Los ${A.box[4].nout} atípicos de <b>longitud</b> son todos de <b>El Santuario – Caño Alegre</b>, la vía más al oriente: tampoco son errores.`;
+$("e-atip-concl").innerHTML = `<b>Decisión:</b> no se elimina ningún registro por ser atípico. Los valores extremos de lesionados y víctimas son eventos reales y los de longitud corresponden a una vía alejada. La hora y la latitud no tienen atípicos.`;
+
+// ---------------- EDA 3 · distribuciones
+const DI = E.distrib;
+const GRC = {"Solo daños": C.azul, "Con lesionados": C.naranja, "Fatal": C.rojo};
+const gv = ["Solo daños", "Con lesionados", "Fatal"].map(k => DI.grav.find(g => g[0] === k));
+barrasH($("e-grav"), gv.map(g => g[0]), gv.map(g => g[1]), {ml: 130, fila: 40, col: i => GRC[gv[i][0]], fmt: ent,
+  tips: gv.map(g => `<b>${g[0]}</b><br>${ent(g[1])} (${pc(g[1] / Q.n)})`)});
+barrasH($("e-via"), DI.via.map(r => r[0]), DI.via.map(r => r[1]), {ml: 210, fila: 30, col: () => C.verde, tips: DI.via.map(r => `<b>${esc(r[0])}</b><br>${ent(r[1])} (${pc(r[1] / Q.n)})`)});
+barrasH($("e-tipo"), DI.tipo.map(r => r[0]), DI.tipo.map(r => r[1]), {ml: 330, fila: 30, col: i => DI.tipo[i][1] < 50 ? C.gris : C.morado, tips: DI.tipo.map(r => `<b>${esc(r[0])}</b><br>${ent(r[1])} (${pc(r[1] / Q.n)})`)});
+barrasH($("e-sentido"), DI.sentido.map(r => r[0]), DI.sentido.map(r => r[1]), {ml: 300, fila: 26, col: i => DI.sentido[i][0] === "(nulo)" ? C.naranja : C.verde});
+columnas($("e-hora"), DI.hora.map((_, i) => String(i)), DI.hora, {tips: DI.hora.map((v, i) => `<b>${i}:00 – ${i}:59</b><br>${ent(v)} accidentes`)});
+const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+columnas($("e-dia"), DIAS, DI.dia, {col: i => i >= 5 ? C.naranja : C.azul});
+columnas($("e-mes"), MESN.map(m => m[0].toUpperCase() + m.slice(1)), DI.mes);
+{ const v = $("e-mensual"), m = DI.mensual, ml = 54, mt = 12, W = 900, H = 260, w = W - ml - 14, h = H - mt - 36, mx = tope(Math.max(...m.map(r => r[1])));
+  const X = i => ml + w * i / (m.length - 1), Y = x => mt + h - h * x / mx, g = el("g", {class: "eje"}, v);
+  for (let i = 0; i <= 4; i++) { const x = mx * i / 4; el("line", {x1: ml, x2: ml + w, y1: Y(x), y2: Y(x)}, g); tx(g, ml - 6, Y(x) + 4, ent(x), {"text-anchor": "end"}); }
+  m.forEach((r, i) => { if (r[0].endsWith("-01")) tx(g, X(i), mt + h + 16, r[0].slice(0, 4), {"text-anchor": "middle"}); });
+  el("polyline", {points: m.map((r, i) => `${X(i)},${Y(r[1])}`).join(" "), fill: "none", stroke: C.azul, "stroke-width": 2.2}, v);
+  m.forEach((r, i) => hov(el("circle", {cx: X(i), cy: Y(r[1]), r: 3.5, fill: C.azul}, v), `<b>${r[0]}</b><br>${ent(r[1])} accidentes`)); }
+
+// ---------------- EDA 4 · agrupaciones
+const G = E.grupos;
+$("e-base").textContent = pc(G.base_her); $("e-basef").textContent = pc(G.base_fat);
+const GT = {"Colisión": C.azul, "Caída moto/bici": C.naranja, "Objeto fijo": C.morado, "Volcamiento/salida": C.verde, "Atropello": C.rojo, "Otros": C.gris};
+$("e-map").innerHTML = `<thead><tr><th>Tipo original</th><th>Grupo</th><th class="n">Accidentes</th></tr></thead><tbody>` +
+  G.map_tipo.map(r => `<tr><td>${r[0]}</td><td><span class="chip" style="--gc:${GT[r[1]]}">${r[1]}</span></td><td class="n">${ent(r[2])}</td></tr>`).join("") + "</tbody>";
+function tablaTasa(id, filas, nombre) {
+  const mh = Math.max(...filas.map(r => r[2])), mf = Math.max(...filas.map(r => r[3]));
+  $(id).innerHTML = `<thead><tr><th>${nombre}</th><th class="n">Accidentes</th><th class="n">% con heridos</th><th class="n">% con víctima fatal</th><th class="n">Lesionados promedio</th></tr></thead><tbody>` +
+    filas.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${ent(r[1])}</td>
+      <td class="n" style="color:${r[2] > G.base_her ? C.naranja : C.ink}">${pc(r[2])}<span class="mini" style="width:${r[2] / mh * 70}px;background:${C.azul}"></span></td>
+      <td class="n" style="color:${r[3] > G.base_fat ? C.rojo : C.ink}">${pc(r[3])}<span class="mini" style="width:${r[3] / mf * 70}px;background:${C.rojo}"></span></td><td class="n">${dec(r[4], 2)}</td></tr>`).join("") +
+    `<tr style="font-weight:700"><td>Total</td><td class="n">${ent(Q.n)}</td><td class="n">${pc(G.base_her)}</td><td class="n">${pc(G.base_fat)}</td><td class="n">${dec(A.box[0].mean, 2)}</td></tr></tbody>`;
+}
+const selT = $("e-sel-tipo");
+selT.innerHTML = `<button class="on" data-v="tipo_grupo">Tipo agrupado (6)</button><button data-v="tipo">Tipo original (17)</button>`;
+selT.onclick = e => { const b = e.target.closest("button"); if (!b) return; selT.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); tablaTasa("e-gtipo", G[b.dataset.v], b.dataset.v === "tipo" ? "Tipo original" : "Tipo agrupado"); };
+tablaTasa("e-gtipo", G.tipo_grupo, "Tipo agrupado");
+tablaTasa("e-gvia", G.via, "Vía");
+columnas($("e-ghora"), G.hora.map(r => String(parseInt(r[0]))), G.hora.map(r => r[1]), {col: () => "#c9d6e4", linea: G.hora.map(r => r[2]), lineaFmt: v => pc(v, 0), lineaEtq: "% con heridos",
+  tips: G.hora.map(r => `<b>${parseInt(r[0])}:00</b><br>${ent(r[1])} accidentes<br>${pc(r[2])} con heridos`)});
+// mapa de calor
+function calor(modo) {
+  const v = $("e-heat"); limpiar(v); const ml = 50, mt = 22, W = 900, cw = (W - ml - 10) / 24, ch = 30, M = modo === "n" ? G.heat : G.heat_her;
+  v.setAttribute("viewBox", `0 0 ${W} ${mt + 7 * ch + 34}`);
+  const vals = M.flat().filter(x => x != null), lo = Math.min(...vals), hi = Math.max(...vals);
+  const color = x => { if (x == null) return "#efece6"; const t = (x - lo) / (hi - lo); const a = [246, 238, 222], b = modo === "n" ? [192, 57, 43] : [47, 93, 138]; return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * t)).join(",")})`; };
+  for (let h = 0; h < 24; h++) tx(v, ml + h * cw + cw / 2, mt - 8, h, {"text-anchor": "middle", "font-size": 10.5, fill: C.muted});
+  M.forEach((fila, d) => { tx(v, ml - 8, mt + d * ch + ch / 2 + 4, DIAS[d], {"text-anchor": "end", "font-size": 12});
+    fila.forEach((x, h) => { const r = el("rect", {x: ml + h * cw + 1, y: mt + d * ch + 1, width: cw - 2, height: ch - 2, rx: 3, fill: color(x)}, v);
+      hov(r, `<b>${DIAS[d]} · ${h}:00</b><br>${ent(G.heat[d][h])} accidentes` + (G.heat_her[d][h] != null ? `<br>${pc(G.heat_her[d][h])} con heridos` : "<br>menos de 15 casos")); }); });
+  tx(v, ml, mt + 7 * ch + 22, modo === "n" ? "Más oscuro = más accidentes" : "Más oscuro = mayor % con heridos (celdas grises: menos de 15 accidentes)", {"font-size": 11.5, fill: C.muted});
+}
+const selH = $("e-sel-heat");
+selH.innerHTML = `<button class="on" data-v="n">Cantidad de accidentes</button><button data-v="p">% con heridos</button>`;
+selH.onclick = e => { const b = e.target.closest("button"); if (!b) return; selH.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); calor(b.dataset.v); };
+calor("n");
+$("e-franjas").innerHTML = `<thead><tr><th>Franja</th><th class="n">Accidentes</th><th class="n">% con heridos</th><th class="n">% con víctima fatal</th></tr></thead><tbody>` +
+  G.franjas.map(r => `<tr><td>${r[0]}</td><td class="n">${ent(r[1])}</td><td class="n">${pc(r[2])}</td><td class="n">${pc(r[3], 2)}</td></tr>`).join("") + "</tbody>";
+{ const v = $("e-cramer"), cr = G.cramer, ml = 150, W = 520, fila = 36, mt = 6, w = W - ml - 50, h = cr.length * fila, X = x => ml + w * x;
+  v.setAttribute("viewBox", `0 0 ${W} ${h + mt + 24}`); const g = el("g", {class: "eje"}, v);
+  for (let i = 0; i <= 4; i++) { const x = i / 4; el("line", {x1: X(x), x2: X(x), y1: mt, y2: mt + h}, g); tx(g, X(x), mt + h + 16, dec(x, 2), {"text-anchor": "middle"}); }
+  cr.forEach((r, i) => { const y = mt + i * fila; tx(v, ml - 8, y + fila / 2 + 4, r[0], {"text-anchor": "end", "font-size": 12});
+    [[r[1], C.azul, 0], [r[2], C.naranja, 1]].forEach(([x, c, k]) => { const b = el("rect", {x: ml, y: y + 5 + k * 13, width: Math.max(1, X(x) - ml), height: 11, rx: 2, fill: c}, v);
+      tx(v, X(x) + 4, y + 14 + k * 13, dec(x, 2), {"font-size": 10.5});
+      hov(b, `<b>${r[0]}</b><br>V de Cramér con ${k ? "víctima fatal" : "heridos"}: ${dec(x, 3)}`); }); }); }
+{ const v = $("e-spear"), S = G.spear, n = S.vars.length, ml = 130, mt = 10, cs = 56;
+  v.setAttribute("viewBox", `0 0 ${ml + n * cs + 10} ${mt + n * cs + 110}`);
+  const col = x => { const t = Math.min(1, Math.abs(x)); const b = x >= 0 ? [192, 57, 43] : [47, 93, 138]; return `rgb(${[255, 255, 255].map((c, k) => Math.round(c + (b[k] - c) * t)).join(",")})`; };
+  S.vars.forEach((nm, i) => { tx(v, ml - 8, mt + i * cs + cs / 2 + 4, nm, {"text-anchor": "end", "font-size": 12});
+    tx(v, ml + i * cs + cs / 2, mt + n * cs + 12, nm, {"text-anchor": "end", "font-size": 12, transform: `rotate(-40 ${ml + i * cs + cs / 2} ${mt + n * cs + 12})`});
+    S.m[i].forEach((x, j) => { const r = el("rect", {x: ml + j * cs + 1, y: mt + i * cs + 1, width: cs - 2, height: cs - 2, rx: 4, fill: col(x)}, v);
+      tx(v, ml + j * cs + cs / 2, mt + i * cs + cs / 2 + 4, dec(x, 2), {"text-anchor": "middle", "font-size": 11.5, fill: Math.abs(x) > .55 ? "#fff" : C.ink});
+      hov(r, `<b>${nm} – ${S.vars[j]}</b><br>ρ = ${dec(x, 2)}`); }); }); }
+const cv = Object.fromEntries(G.cramer.map(r => [r[0], r]));
+$("e-concl").innerHTML = [
+  `<b>Datos limpios:</b> ${ent(Q.n)} accidentes, sin duplicados ni valores imposibles. Solo hay vacíos en <code>sentido</code> (41) y en las coordenadas (21, todos "Fuera de la concesión").`,
+  `<b>Conversiones necesarias:</b> <code>fecha</code> y <code>hora</code> llegan como texto, y <code>codigo</code> pierde ceros si se lee como número.`,
+  `<b>Atípicos:</b> el criterio IQR marca muchos valores en lesionados y víctimas porque son conteos concentrados en 0 y 1. Revisados uno a uno, son eventos reales y no se elimina ningún registro.`,
+  `<b>Desbalance:</b> el ${pc(G.base_her, 0)} de los accidentes deja heridos y solo el ${pc(G.base_fat)} tiene víctimas fatales.`,
+  `<b>El tipo de accidente es la variable más asociada</b> con los heridos (V = ${dec(cv["tipo (17 clases)"][1], 2)}), pero en parte por fuga de información. Agrupado por mecanismo baja a ${dec(cv["tipo agrupado (6)"][1], 2)}.`,
+  `<b>Lugar y tiempo tienen asociación débil</b> (hora ${dec(cv["hora"][1], 2)}, vía ${dec(cv["vía"][1], 2)}, día ${dec(cv["día de la semana"][1], 2)}). La madrugada es el patrón más claro.`,
+  `<b>Siguiente paso:</b> con esto se decide qué variable objetivo predecir. Ver la pestaña <a href="#objetivo" data-ir="objetivo">¿Qué variable predecir?</a>`].map(x => `<li style="margin-bottom:6px">${x}</li>`).join("");
+
+// ---------------- pestañas
+const botones = [...document.querySelectorAll("#tabs-eda button")];
+function abrirP(id, foco) {
+  if (!document.getElementById("p-" + id)) id = "calidad";
+  botones.forEach(b => b.setAttribute("aria-selected", b.dataset.p === id));
+  document.querySelectorAll(".pest").forEach(p => p.classList.toggle("on", p.id === "p-" + id));
+  if (foco) { history.replaceState(null, "", "#" + id); window.scrollTo({top: 0}); }
+}
+botones.forEach(b => b.onclick = () => abrirP(b.dataset.p, true));
+document.addEventListener("click", e => { const a = e.target.closest("[data-ir]"); if (a) { e.preventDefault(); abrirP(a.dataset.ir, true); } });
+abrirP(location.hash.slice(1), false);
+}
+</script>
+<script>
+/* ================= Matriz de confusión con umbral ================= */
+{
+const M = {"y":[1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,0,1,1,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,0,1,1,0,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,0,0,1,0,1,0,1,0,1,1,1,1,1,0,1,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,0,0,1,0,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,0,0,0,0,1,1,0,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,0,1,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,0,1,1,0,0,1,1,0,1,1,1,1,1,1,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,1,0,0,1,0,0,1,1,0,1,0,1,1,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,0,0,0,1,0,0,1,1,0,0,0,1,1,0,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,0,1,0,1,1,0,0,0,0,0,1,1,1,0,0,1,0,0,1,0,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,0,1,1,0,0,0,1,1,1,0,1,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,0,1,1,0,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,0,0,1,1,1,0,1,1,0,1,1,1,1,1,0,0,1,0,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,0,1,0,1,1,1,1,0,0,0,1,1,1,0,1,1,1,0,1,1,0,0,0,1,1,1,1,1,0,0,1,0,1,0,0,1,1,1,1,1,0,1,0,1,0,0,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1,0,0,1,1,1,0,1,0,1,1,1,0,1,1,1,1,0,0,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,0,1,1,1,1,0,1,1,1,1,0,0,1,0,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0,1,0,0,1,0,1,0,0,0,0,0,1,1,1,0,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,0,0,1,1,1,1,0,1,1,0,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,1,1,0,1,0,1,1,0,1,1,1,0,0,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,0,1,0,1,1,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,0,1,1,0,0,0,0,1,0,1,1,0,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,1,1,0,1,1,1,1,0,0,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,0,0,1,1,1,0,0,0,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,0,1,1,1,1,1,0,0,1,1,0,0,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,0,1,1,1,1,1,1,1,0,1,1,0,1,1,1,0,0,1,0,0,1,1,0,1,1,1,0,1,0,1,1,1,0,0,1,0,1,1,0,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,0,1,1,1,0,0,0,1,1,1,0,1,1,1,1,0,1,1,1,1,0,0,1,1,1,0,0,1,0,0,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,1,1,0,1,1,0,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,1,1,0,0,0,0,1,1,0,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,1,0,0,1,1,1,0,0,1,1,1,0,0,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,0,1,1,1,0,1,0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,1,0,1,1,1,1,1,1,1,0,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,0,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,1,1,1,1,0,0,1,1,1,0,1,0,1,0,1,1,1,0,0,1,1,1,0,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,1,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,0,0,1,0,1,1,1,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,0,1,0,1,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,0,0,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,0,1,1,1,1,0,1,1,0,1,1,1,1,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,1,1,0,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,0,1,1,0,1,1,0,0,1,1,0,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,0,0,1,0,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,0,1,0,0,1,0,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,1,0,0,0,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,0,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,0,1,0,1,1,1,1,0,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,0,0,1,1,0,0,1,1,0,1,1,1,1,0,1,1,0,0,1,1,1,0,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,1,1,0,1,0,1,1,0,0,1,0,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,0,0,1,0,1,1,0,1,1,0,1,1,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,1,1,0,0,0,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0,0,1,1,1,1,0,1,1,1,0,1,0,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,0,1,1,0,0,1,1,1,1,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,1,1,1,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,0,0,0,0,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,0],"p":[0.5529,0.6776,0.084,0.8736,0.513,0.1623,0.2376,0.9714,0.5511,0.5083,0.2763,0.6766,0.3706,0.5531,0.6704,0.517,0.6985,0.6055,0.5632,0.9642,0.5728,0.0803,0.9911,0.466,0.4167,0.3991,0.5164,0.8513,0.0714,0.3643,0.7748,0.7886,0.5042,0.5733,0.5351,0.6998,0.704,0.277,0.1852,0.6697,0.4472,0.475,0.4225,0.3758,0.9263,0.566,0.9593,0.6298,0.4981,0.6079,0.0761,0.638,0.6007,0.5787,0.9529,0.4285,0.5814,0.8795,0.4714,0.5459,0.142,0.983,0.1986,0.9629,0.6982,0.9133,0.2435,0.9652,0.5634,0.9858,0.9625,0.8709,0.4636,0.2445,0.5894,0.4443,0.9724,0.6822,0.593,0.5035,0.4443,0.5293,0.9711,0.5446,0.4207,0.4626,0.2907,0.6168,0.4805,0.3221,0.6006,0.5171,0.4899,0.9613,0.2409,0.9014,0.5601,0.9569,0.9569,0.9785,0.4553,0.8213,0.162,0.5917,0.9774,0.9382,0.9931,0.6035,0.6701,0.6511,0.6989,0.8325,0.9884,0.3902,0.0871,0.7483,0.5906,0.4502,0.2497,0.2775,0.2828,0.3319,0.9858,0.5789,0.2426,0.2817,0.506,0.5453,0.1282,0.2104,0.5493,0.9162,0.4947,0.9215,0.2856,0.9883,0.4882,0.9714,0.7311,0.5971,0.1403,0.6053,0.5657,0.6921,0.5244,0.7566,0.7714,0.509,0.9395,0.5146,0.2292,0.9894,0.7675,0.5047,0.6205,0.2045,0.2683,0.4842,0.9478,0.0443,0.9871,0.9531,0.4696,0.5934,0.9846,0.57,0.5765,0.1659,0.5418,0.7995,0.3419,0.9942,0.6499,0.6211,0.3167,0.6528,0.517,0.9826,0.4885,0.973,0.3238,0.5903,0.9517,0.5229,0.2837,0.5778,0.9881,0.7476,0.1505,0.9832,0.5492,0.4588,0.7672,0.7305,0.4921,0.1658,0.5302,0.7385,0.5623,0.4938,0.4975,0.1596,0.5813,0.5355,0.5856,0.0471,0.217,0.2072,0.1674,0.1904,0.3197,0.9747,0.1237,0.9614,0.1588,0.466,0.7736,0.4962,0.4474,0.2357,0.55,0.5749,0.5469,0.5151,0.6006,0.5149,0.9711,0.8644,0.5724,0.6056,0.9251,0.5397,0.7295,0.6126,0.5366,0.5529,0.0583,0.7576,0.5159,0.8476,0.3502,0.9115,0.6987,0.5312,0.9217,0.5784,0.5012,0.9923,0.5397,0.6243,0.5896,0.7549,0.5449,0.3061,0.6177,0.6567,0.9781,0.4607,0.5774,0.9878,0.2282,0.6287,0.1025,0.3739,0.2563,0.9851,0.4881,0.6107,0.696,0.7246,0.7344,0.5969,0.2005,0.4595,0.7687,0.6176,0.6628,0.5816,0.5913,0.624,0.7086,0.5198,0.1382,0.572,0.9556,0.1787,0.6058,0.3864,0.6187,0.6725,0.3493,0.1383,0.2067,0.9836,0.9815,0.2256,0.2376,0.7589,0.9945,0.4594,0.6313,0.5369,0.1868,0.5828,0.5265,0.5266,0.6853,0.5698,0.5188,0.5359,0.4784,0.9955,0.226,0.6955,0.5538,0.6448,0.9919,0.581,0.1824,0.2622,0.9802,0.9822,0.5325,0.5553,0.2371,0.5338,0.4328,0.9956,0.9954,0.5754,0.5736,0.5362,0.4409,0.103,0.2921,0.029,0.9841,0.0537,0.7379,0.9952,0.113,0.5719,0.3054,0.5678,0.5894,0.3861,0.3954,0.5251,0.9945,0.6391,0.5774,0.1289,0.1938,0.5404,0.2372,0.5531,0.5538,0.7231,0.9958,0.282,0.1857,0.1319,0.5648,0.5629,0.3214,0.0562,0.614,0.195,0.9932,0.1736,0.1136,0.2676,0.608,0.8773,0.5848,0.5714,0.5208,0.7764,0.6132,0.6531,0.5208,0.5325,0.2783,0.2974,0.9952,0.6333,0.5087,0.2513,0.6406,0.6463,0.6452,0.5076,0.5308,0.7709,0.6115,0.8072,0.6956,0.4713,0.4612,0.4594,0.1864,0.6318,0.4864,0.5787,0.2006,0.1625,0.5917,0.6354,0.5359,0.1147,0.6545,0.4163,0.1373,0.2058,0.6612,0.9933,0.4902,0.6,0.7242,0.9965,0.6375,0.5914,0.9961,0.1429,0.5435,0.6103,0.7097,0.473,0.2762,0.9928,0.6601,0.993,0.7322,0.0896,0.7464,0.0563,0.5841,0.3913,0.9949,0.7708,0.2653,0.1572,0.6636,0.5842,0.562,0.3579,0.4827,0.4386,0.0776,0.1359,0.9961,0.4596,0.5824,0.9959,0.5758,0.9477,0.9831,0.1557,0.9939,0.8459,0.3192,0.5162,0.6398,0.3239,0.7534,0.601,0.5623,0.5184,0.0436,0.2897,0.1064,0.4801,0.3907,0.7742,0.1948,0.995,0.1106,0.4587,0.5684,0.8666,0.9944,0.656,0.6575,0.5647,0.5102,0.1347,0.2561,0.9704,0.4592,0.7309,0.5078,0.4831,0.44,0.9943,0.7065,0.1857,0.9845,0.5439,0.9947,0.9944,0.5337,0.6276,0.0774,0.4511,0.6591,0.6314,0.298,0.2056,0.3857,0.6536,0.5292,0.6119,0.3932,0.9888,0.9902,0.6589,0.8081,0.2164,0.6748,0.9938,0.4374,0.6146,0.4954,0.9959,0.5456,0.5456,0.5487,0.4759,0.6931,0.6748,0.488,0.7529,0.1174,0.1618,0.1483,0.5474,0.3937,0.6854,0.9902,0.3523,0.5291,0.7716,0.0759,0.9631,0.656,0.9928,0.5443,0.9933,0.2948,0.7007,0.5768,0.9964,0.564,0.536,0.6021,0.38,0.9969,0.6968,0.3128,0.0722,0.7489,0.532,0.9898,0.7775,0.9977,0.1641,0.1713,0.3234,0.2922,0.5234,0.9935,0.6295,0.5938,0.5242,0.8674,0.2038,0.9095,0.6335,0.5134,0.7109,0.7346,0.3647,0.894,0.4509,0.9934,0.0693,0.1785,0.1668,0.2167,0.5981,0.8297,0.5956,0.9925,0.8282,0.0862,0.0464,0.6556,0.2219,0.4083,0.244,0.9936,0.2165,0.2759,0.7507,0.45,0.6528,0.2017,0.6344,0.0737,0.4797,0.1627,0.5491,0.6109,0.1867,0.3008,0.1779,0.2152,0.4704,0.2095,0.0879,0.8223,0.6126,0.5998,0.5304,0.2185,0.491,0.6198,0.4986,0.3748,0.1858,0.4968,0.9926,0.6754,0.4119,0.4148,0.6105,0.4629,0.5065,0.5662,0.4886,0.1468,0.9932,0.7229,0.5522,0.5532,0.2529,0.6457,0.4585,0.9741,0.1684,0.6999,0.7319,0.2922,0.481,0.1494,0.7614,0.5007,0.5721,0.2466,0.156,0.9936,0.6279,0.4975,0.6768,0.1009,0.7066,0.5673,0.2972,0.598,0.9939,0.7352,0.1409,0.1821,0.6266,0.4883,0.2648,0.1588,0.9956,0.9949,0.1492,0.9915,0.5455,0.5924,0.5924,0.5502,0.4505,0.047,0.7216,0.7746,0.5563,0.4872,0.6263,0.4988,0.7164,0.5585,0.9928,0.4578,0.5777,0.247,0.241,0.2704,0.5145,0.4416,0.9777,0.4384,0.8414,0.1906,0.1668,0.4851,0.4334,0.0562,0.1197,0.9942,0.3389,0.6919,0.8455,0.277,0.1391,0.3643,0.9934,0.1723,0.5157,0.9912,0.3936,0.535,0.6335,0.5608,0.5994,0.893,0.993,0.5052,0.1875,0.4546,0.5938,0.2386,0.5232,0.402,0.72,0.5988,0.8442,0.5419,0.4297,0.5349,0.525,0.6295,0.9851,0.4547,0.9808,0.9926,0.9729,0.4769,0.0792,0.9964,0.3159,0.3213,0.0626,0.0703,0.553,0.4866,0.6288,0.1139,0.9855,0.4342,0.4943,0.4724,0.1246,0.7442,0.1007,0.9945,0.58,0.318,0.6513,0.7158,0.4669,0.9858,0.1597,0.3518,0.9971,0.8034,0.421,0.5199,0.9951,0.4886,0.9922,0.0957,0.198,0.1356,0.6185,0.2622,0.5726,0.2106,0.9948,0.6864,0.8633,0.4948,0.7464,0.5327,0.4671,0.5428,0.1371,0.0895,0.7207,0.4354,0.53,0.9823,0.996,0.2657,0.6676,0.2768,0.5795,0.2437,0.425,0.5283,0.526,0.7243,0.4834,0.5325,0.9945,0.3761,0.9941,0.8097,0.2543,0.97,0.6395,0.2568,0.2892,0.3014,0.9057,0.1605,0.5569,0.5248,0.5933,0.5321,0.4447,0.6388,0.5773,0.7026,0.9959,0.7793,0.1985,0.4338,0.7042,0.2684,0.9949,0.997,0.5426,0.8313,0.4243,0.9946,0.4843,0.7118,0.9913,0.7137,0.8029,0.5104,0.8242,0.5496,0.2408,0.1807,0.293,0.5819,0.3087,0.756,0.7607,0.8362,0.1162,0.1915,0.2183,0.9703,0.7976,0.2045,0.5603,0.1259,0.7346,0.2769,0.9968,0.5607,0.5514,0.1063,0.1663,0.5,0.3072,0.2377,0.2914,0.253,0.5859,0.7489,0.5508,0.4227,0.4799,0.6078,0.9917,0.9967,0.207,0.5376,0.9867,0.6462,0.0715,0.4696,0.7447,0.0885,0.7681,0.522,0.1494,0.342,0.9751,0.9714,0.3787,0.7178,0.6679,0.4443,0.499,0.5023,0.9868,0.4478,0.7747,0.5451,0.4118,0.5366,0.662,0.7187,0.5238,0.5507,0.5919,0.0746,0.6606,0.2148,0.8159,0.5435,0.5719,0.629,0.9945,0.6482,0.6705,0.7881,0.5694,0.161,0.5051,0.2143,0.971,0.6641,0.6815,0.6753,0.9911,0.9927,0.7529,0.2564,0.5556,0.5054,0.5996,0.2285,0.9871,0.3687,0.7642,0.5928,0.5978,0.1196,0.8176,0.138,0.9947,0.2666,0.996,0.737,0.6426,0.5915,0.3002,0.9934,0.5197,0.5744,0.7133,0.3144,0.6516,0.4835,0.7596,0.9843,0.6491,0.3538,0.9944,0.533,0.7896,0.1472,0.2045,0.2888,0.5664,0.4642,0.5864,0.5933,0.3996,0.5139,0.6445,0.1641,0.2897,0.4426,0.6883,0.1697,0.5842,0.996,0.4906,0.9907,0.1441,0.9895,0.9895,0.8939,0.1188,0.2472,0.9915,0.996,0.6814,0.5186,0.5853,0.5753,0.7765,0.9965,0.7245,0.5943,0.1029,0.644,0.6876,0.5247,0.4307,0.5996,0.3318,0.4979,0.9943,0.2104,0.3041,0.6168,0.7361,0.5294,0.1982,0.9762,0.5369,0.6354,0.2986,0.7274,0.9964,0.817,0.9938,0.7437,0.7228,0.8829,0.6016,0.7756,0.5858,0.6288,0.1882,0.6633,0.7344,0.9924,0.9924,0.9958,0.5318,0.5562,0.9958,0.9926,0.2095,0.6549,0.7688,0.2321,0.542,0.31,0.5818,0.3294,0.6387,0.745,0.4382,0.6228,0.4838,0.5748,0.6121,0.9646,0.0957,0.6707,0.6647,0.559,0.4947,0.3856,0.7249,0.5387,0.1404,0.5635,0.6201,0.2773,0.9925,0.5326,0.9553,0.6018,0.5465,0.6788,0.4391,0.4326,0.9915,0.6177,0.9776,0.6808,0.9946,0.5099,0.5654,0.5605,0.2491,0.9977,0.8695,0.9969,0.1288,0.9913,0.4803,0.5619,0.5711,0.6747,0.2266,0.9928,0.6426,0.6256,0.1663,0.8181,0.9899,0.1885,0.9913,0.5764,0.6419,0.6622,0.6084,0.5147,0.1662,0.996,0.1495,0.5176,0.4277,0.6054,0.6596,0.2657,0.9922,0.2994,0.1862,0.9775,0.082,0.3837,0.9951,0.5152,0.9972,0.6716,0.6108,0.3749,0.4233,0.4649,0.3373,0.7137,0.2912,0.5112,0.6616,0.4264,0.179,0.994,0.9959,0.9963,0.6047,0.9955,0.9905,0.2853,0.9921,0.6909,0.4372,0.2068,0.4315,0.1257,0.7339,0.243,0.1617,0.7669,0.7895,0.9713,0.6796,0.6368,0.374,0.8434,0.9886,0.5952,0.75,0.4586,0.5488,0.3944,0.9904,0.3948,0.7879,0.8339,0.1712,0.9973,0.5617,0.9957,0.4055,0.0559,0.535,0.7558,0.8096,0.9942,0.5426,0.6239,0.629,0.6332,0.3259,0.4715,0.5306,0.589,0.1847,0.5878,0.995,0.6383,0.8595,0.6392,0.2232,0.2352,0.6932,0.1761,0.3877,0.9957,0.6064,0.6044,0.4363,0.4324,0.4038,0.7975,0.5645,0.1404,0.1998,0.6987,0.6564,0.9842,0.2394,0.5899,0.7243,0.7577,0.656,0.571,0.9842,0.9966,0.9953,0.6962,0.8377,0.1876,0.3109,0.6935,0.2131,0.6375,0.297,0.6661,0.9963,0.9852,0.7929,0.7714,0.503,0.2558,0.7907,0.5316,0.5702,0.6217,0.3591,0.9962,0.9977,0.632,0.8049,0.8132,0.7558,0.1755,0.7798,0.651,0.7007,0.9947,0.6584,0.726,0.5503,0.2489,0.6305,0.6203,0.8325,0.488,0.7111,0.2178,0.2953,0.7834,0.6455,0.6432,0.6749,0.6567,0.874,0.3128,0.7699,0.64,0.3496,0.645,0.4549,0.5229,0.9905,0.8563,0.6832,0.585,0.7389,0.6976,0.5985,0.3079,0.199,0.3121,0.7261,0.7168,0.93,0.1929,0.6559,0.9885,0.2565,0.9909,0.5896,0.7399,0.529,0.4387,0.9949,0.1974,0.3624,0.6944,0.9847,0.8785,0.6628,0.994,0.67,0.9956,0.6138,0.4481,0.6286,0.9948,0.9968,0.7493,0.8575,0.6137,0.5914,0.9953,0.5407,0.9953,0.6395,0.6062,0.6152,0.996,0.9967,0.7193,0.6615,0.5994,0.994,0.371,0.5486,0.7416,0.9928,0.8306,0.9954,0.7786,0.7704,0.6131,0.7384,0.3469,0.5373,0.994,0.8409,0.9957,0.5256,0.9978,0.2482,0.585,0.4304,0.729,0.7942,0.9936,0.9958,0.6955,0.3416,0.7003,0.1809,0.675,0.884,0.0609,0.9925,0.3349,0.9974,0.9456,0.7375,0.7871,0.9822,0.6695,0.4396,0.7409,0.9883,0.8207,0.5077,0.9945,0.2992,0.2636,0.1825,0.2734,0.6743,0.3606,0.7307,0.4322,0.4921,0.0485,0.4049,0.1797,0.7965,0.9972,0.4526,0.6855,0.6999,0.6273,0.8668,0.1085,0.4625,0.428,0.4784,0.6254,0.2476,0.6805,0.9967,0.8199,0.6338,0.4384,0.9961,0.7001,0.7649,0.7667,0.7019,0.6554,0.6869,0.7796,0.9222,0.1876,0.3748,0.4348,0.4111,0.4405,0.9963,0.2749,0.688,0.7179,0.1849,0.5718,0.7037,0.9955,0.5465,0.1346,0.9978,0.9883,0.0931,0.1898,0.11,0.7155,0.8821,0.4265,0.2845,0.8346,0.9963,0.5235,0.6146,0.9941,0.7128,0.6434,0.7133,0.702,0.416,0.3943,0.8357,0.9863,0.1849,0.6771,0.9951,0.717,0.6666,0.9964,0.9954,0.825,0.995,0.1722,0.8026,0.3014,0.2125,0.9597,0.6606,0.9955,0.1811,0.1296,0.1525,0.7687,0.9184,0.9805,0.9967,0.7541,0.658,0.9938,0.1968,0.6445,0.8312,0.3661,0.241,0.0875,0.7742,0.2396,0.8785,0.6324,0.9962,0.322,0.6772,0.6705,0.6145,0.8762,0.9092,0.6896,0.213,0.8128,0.8864,0.2909,0.6913,0.6846,0.4709,0.9833,0.9939,0.256,0.9876,0.6628,0.6236,0.6159,0.2725,0.6841,0.2656,0.7541,0.7418,0.6715,0.9954,0.6255,0.6533,0.091,0.5134,0.1951,0.5624,0.2842,0.7538,0.5359,0.4449,0.9955,0.7147,0.9886,0.4837,0.1964,0.4832,0.5938,0.8385,0.7991,0.996,0.8705,0.6922,0.7092,0.7119,0.0344,0.4176,0.9956,0.485,0.6878,0.6904,0.1882,0.2398,0.6718,0.2809,0.249,0.3579,0.201,0.7583,0.7032,0.6748,0.8059,0.4347,0.2794,0.5835,0.65,0.0615,0.9238,0.1596,0.1923,0.9945,0.9848,0.6,0.9964,0.2285,0.2438,0.9931,0.7246,0.5562,0.1428,0.1993,0.9968,0.6353,0.2092,0.2115,0.7636,0.5861,0.3455,0.6383,0.15,0.667,0.5795,0.7557,0.9053,0.6626,0.5636,0.3657,0.4954,0.9941,0.9888,0.611,0.9114,0.2339,0.9877,0.1366,0.6253,0.6641,0.6369,0.8014,0.5915,0.1185,0.867,0.7934,0.7882,0.997,0.587,0.6423,0.7144,0.9945,0.0367,0.9966,0.7427,0.8045,0.993,0.2008,0.7409,0.9957,0.6217,0.3458,0.2031,0.6657,0.7033,0.7651,0.6471,0.6864,0.6065,0.3129,0.5751,0.6833,0.3351,0.2994,0.6766,0.6422,0.0694,0.8132,0.5031,0.1888,0.0517,0.9778,0.8915,0.6056,0.5057,0.8717,0.4594,0.5887,0.3343,0.6379,0.9881,0.6074,0.6193,0.7196,0.6528,0.9962,0.6457,0.5341,0.7404,0.6462,0.6306,0.8717,0.5451,0.8593,0.7043,0.9969,0.8208,0.6869,0.6132,0.5236,0.2849,0.537,0.1782,0.6137,0.8838,0.1879,0.9947,0.311,0.6227,0.9947,0.5825,0.6361,0.1851,0.2299,0.6344,0.9805,0.107,0.9864,0.6928,0.7229,0.5138,0.8301,0.7025,0.9975,0.5295,0.4728,0.7894,0.7441,0.5339,0.513,0.7225,0.3103,0.9929,0.2167,0.2964,0.0245,0.7005,0.5815,0.1241,0.4001,0.5776,0.7064,0.1963,0.4558,0.3724,0.2877,0.807,0.8279,0.488,0.5439,0.711,0.74,0.996,0.5868,0.6442,0.735,0.1632,0.1646,0.4489,0.9951,0.64,0.2255,0.1562,0.6916,0.6296,0.3837,0.9946,0.6774,0.601,0.2627,0.9962,0.2535,0.2381,0.2589,0.9963,0.8839,0.3688,0.695,0.6395,0.6748,0.3773,0.7607,0.7021,0.6444,0.1356,0.987,0.5791,0.0821,0.1885,0.2421,0.0706,0.2505,0.9968,0.6116,0.2376,0.71,0.5991,0.9938,0.6434,0.7103,0.5961,0.6359,0.6604,0.676,0.9952,0.7127,0.3653,0.1965,0.7414,0.2631,0.7325,0.2245,0.5204,0.9906,0.6105,0.7113,0.9184,0.1604,0.1573,0.7778,0.9958,0.6103,0.9972,0.6405,0.6628,0.3493,0.4767,0.6426,0.7165,0.3708,0.3429,0.7252,0.5244,0.0952,0.2035,0.4624,0.8352,0.0498,0.4069,0.4664,0.5777,0.7068,0.6375,0.7533,0.1517,0.6266,0.2991,0.5133,0.5599,0.5613,0.4748,0.6267,0.2168,0.0424,0.8672,0.6054,0.7038,0.9961,0.707,0.6951,0.2553,0.7444,0.4642,0.2523,0.3898,0.7959,0.6364,0.9779,0.1578,0.6022,0.1948,0.3363,0.6286,0.6388,0.634,0.9932,0.5464,0.6006,0.3173,0.5665,0.8395,0.9962,0.2656,0.5553,0.4008,0.6853,0.6499,0.4861,0.7313,0.3192,0.656,0.5821,0.6374,0.6975,0.8181,0.4829,0.716,0.6487,0.3584,0.9969,0.2678,0.3039,0.9867,0.2622,0.6931,0.2919,0.5074,0.9953,0.9941,0.6365,0.4807,0.6405,0.9949,0.9928,0.7221,0.3186,0.4365,0.9896,0.9966,0.6386,0.7165,0.4708,0.6372,0.6988,0.6389,0.5777,0.5545,0.127,0.637,0.2757,0.6965,0.3284,0.995,0.3213,0.4786,0.569,0.9751,0.186,0.2725,0.9889,0.6463,0.9809,0.9935,0.0544,0.2758,0.5612,0.661,0.9903,0.6815,0.0926,0.6768,0.9963,0.7135,0.6816,0.9315,0.2426,0.6063,0.7046,0.5845,0.9965,0.5652,0.5858,0.5688,0.5518,0.2346,0.0648,0.0577,0.2649,0.5735,0.6861,0.2112,0.5844,0.4806,0.3403,0.2277,0.6804,0.9879,0.4845,0.2623,0.6685,0.687,0.7947,0.9956,0.9939,0.9963,0.8136,0.7486,0.9953,0.4933,0.5716,0.5974,0.9862,0.6809,0.2491,0.9959,0.517,0.569,0.6892,0.2852,0.8256,0.6718,0.0695,0.5158,0.9867,0.6826,0.3016,0.439,0.4727,0.9939,0.2071,0.6269,0.364,0.691,0.7007,0.6383,0.1329,0.6338,0.989,0.6499,0.9951,0.5376,0.7723,0.5405,0.4634,0.5303,0.7329,0.5765,0.985,0.9781,0.6749,0.9935,0.3057,0.2402,0.9944,0.4915,0.2712,0.5961,0.2898,0.2797,0.8709,0.5783,0.2303,0.8369,0.19,0.6682,0.1974,0.2157,0.9967,0.7088,0.9969,0.6429,0.7511,0.7494,0.342,0.7105,0.352,0.7362,0.5265,0.1409,0.6586,0.2676,0.6022,0.9917,0.9868,0.5974,0.6474,0.5144,0.6227,0.8263,0.5658,0.6907,0.2325,0.2583,0.2119,0.6536,0.3798,0.0781,0.4932,0.5664,0.2598,0.9896,0.6252,0.9977,0.5347,0.1439,0.5952,0.7853,0.5116,0.9796,0.5644,0.5365,0.1547,0.9577,0.9398,0.3702,0.3485,0.0924,0.1715,0.287,0.6141,0.6164,0.5716,0.489,0.9758,0.91,0.1754,0.3538,0.5099,0.9753,0.136,0.3483,0.704,0.3053,0.6571,0.5073,0.9669,0.5626,0.9513,0.9551,0.6146,0.2788,0.6038,0.8293,0.8218,0.4939,0.1987,0.2358,0.5574,0.4203,0.5863,0.9878,0.9522,0.23,0.0869,0.4683,0.5469,0.5195,0.7052,0.367,0.7609,0.6318,0.5274,0.2037,0.778,0.3632,0.9321,0.45,0.2147,0.5095,0.5141,0.6398,0.5615,0.6708,0.9627,0.2967,0.5235,0.5928,0.5343,0.1897,0.9711,0.5705,0.9091,0.2032,0.1531,0.4875,0.4313,0.5073,0.4765,0.6795,0.842,0.3979,0.7015,0.9802,0.0562,0.4002,0.5845,0.9751,0.9761,0.3651,0.1286,0.5627,0.3945,0.6478,0.8593,0.9759,0.7475,0.9211,0.5182,0.462,0.6081,0.378,0.2869,0.6053,0.9614,0.5112,0.982,0.6347,0.2241,0.2863,0.6403,0.1632,0.1094,0.7815,0.4347,0.955,0.9416,0.2139,0.5212,0.4347,0.9643,0.6208,0.9067,0.5658,0.5675,0.5475,0.7036,0.1265,0.4362,0.6118,0.2559,0.1994,0.1423,0.4446,0.5153,0.1974,0.1599,0.5225,0.3268,0.6857,0.5195,0.2948,0.3931,0.9683,0.5024,0.705,0.5317,0.5726,0.9829,0.3073,0.193,0.7171,0.5998,0.9434,0.1188,0.6301,0.9574,0.9178,0.6259,0.5299,0.6082,0.1595,0.1868,0.6562,0.5819,0.5792,0.9941,0.9426,0.8577,0.4955,0.9341,0.8146,0.5968,0.5449,0.9486,0.4602,0.4604,0.6644,0.6098,0.5097,0.4324,0.6973,0.7405,0.4519,0.5236,0.5523,0.1287,0.5302,0.2205,0.5802,0.8364,0.7824,0.553,0.9899,0.5235,0.4692,0.4618,0.2991,0.6667,0.4274,0.9916,0.5592,0.2503,0.5742,0.5583,0.5981,0.9937,0.1854,0.2115,0.5274,0.8305,0.4527,0.3218,0.536,0.8135,0.4051,0.6014,0.2407,0.5343,0.7095,0.1528,0.9351,0.6131,0.4574,0.7599,0.2434,0.7005,0.5446,0.2796,0.4218,0.9337,0.6057,0.7189,0.5561,0.7516,0.2028,0.2025,0.534,0.978,0.9845,0.742,0.5099,0.7068,0.7666,0.8964,0.9704,0.257,0.7039,0.9859,0.2744,0.9867,0.1473,0.4523,0.6168,0.5091,0.3066,0.5041,0.1756,0.9626,0.9725,0.4465,0.2271,0.8349,0.923,0.9838,0.9133,0.5924,0.8162,0.6413,0.2605,0.3402,0.5972,0.1595,0.3188,0.1506,0.6529,0.9914,0.5134,0.102,0.7635,0.5534,0.4902,0.5395,0.7253,0.5131,0.3836,0.9486,0.4897,0.7165,0.5296,0.4588,0.2003,0.6146,0.9885,0.2174,0.5621,0.3011,0.9909,0.6541,0.2702,0.6237,0.7038,0.9808,0.4805,0.6362,0.5398,0.8018,0.3905,0.327,0.5114,0.228,0.4771,0.4932,0.5136,0.2048,0.4276,0.39,0.1631,0.5752,0.6489,0.1781,0.7272,0.2649,0.618,0.9893,0.1575,0.1976,0.5774,0.9741,0.6755,0.7795,0.5678,0.3782,0.4915,0.8142,0.4189,0.7434,0.5251,0.467,0.5612,0.6385,0.4712,0.5107,0.1536,0.5347,0.3802,0.1607,0.443,0.1639,0.9965,0.3279,0.5183,0.5672,0.6254,0.1933,0.2717,0.1461,0.1491,0.276,0.7152,0.2348,0.0727,0.995,0.2334,0.3166,0.5494,0.9943,0.5524,0.0647,0.5771,0.9972,0.9858,0.6804,0.2799,0.9902,0.6655,0.2928,0.5568,0.1553,0.9907,0.5681,0.5672,0.1475,0.5718,0.5775,0.8543,0.1259,0.9947,0.5492,0.283,0.3132,0.4633,0.5037,0.3745,0.9963,0.9954,0.5692,0.1641,0.9921,0.9869,0.2284,0.5662,0.5017,0.1908,0.1554,0.5105,0.5277,0.7492,0.4392,0.3079,0.6748,0.4413,0.9928,0.3002,0.1414,0.5743,0.9949,0.5243,0.4276,0.1696,0.2043,0.994,0.9968,0.4453,0.5915,0.5079,0.5224,0.6207,0.5266,0.498,0.3369,0.9971,0.594,0.182,0.2131,0.3576,0.1771,0.7318,0.6394,0.7765,0.4546,0.6152,0.8173,0.6396,0.2346,0.1577,0.8475,0.2189,0.3309,0.6005,0.7899,0.213,0.187,0.8062,0.4566,0.9876,0.1421,0.645,0.3838,0.5744,0.739,0.9966,0.5104,0.9945,0.5389,0.6791,0.8358,0.4669,0.2899,0.2143,0.9954,0.9953,0.361,0.7248,0.8391,0.9928,0.9918,0.6197,0.573,0.5529,0.9979,0.5264,0.9867,0.7442,0.2947,0.5434,0.6962,0.1171,0.5723,0.2631,0.6537,0.6377,0.153,0.2749,0.9022,0.8254,0.4419,0.5632,0.9784,0.5572,0.3697,0.999,0.7708,0.2269,0.9942,0.3084,0.7492,0.5846,0.5548,0.0633,0.46,0.5802,0.8329,0.994,0.8227,0.5939,0.7277,0.2502,0.7932,0.9759,0.99,0.7944,0.3207,0.5715,0.4378,0.475,0.9919,0.591,0.2781,0.1939,0.9964,0.626,0.0923,0.7383,0.514,0.9953,0.9967,0.4421,0.6243,0.4882,0.2098,0.1602,0.9974,0.1999,0.1286,0.5252,0.9926,0.4174,0.47,0.464,0.6026,0.6852,0.4817,0.5504,0.9966,0.6325,0.1878,0.1864,0.2655,0.6832,0.3098,0.9587,0.6434,0.6797,0.8145,0.6511,0.5191,0.5206,0.9962,0.4887,0.9931,0.9881,0.1999,0.6808,0.506,0.9873,0.9964,0.4098,0.7777,0.4822,0.5179,0.4872,0.6003,0.5518,0.5989,0.5494,0.9944,0.4058,0.3572,0.9806,0.5138,0.4235,0.627,0.5281,0.9913,0.4185,0.5105,0.9949,0.6056,0.5785,0.5698,0.2373,0.4235,0.5877,0.6369,0.3147,0.5871,0.319,0.3154,0.6059,0.5218,0.6244,0.4578,0.5217,0.765,0.5359,0.5048,0.4907,0.5111,0.9953,0.5239,0.5256,0.2685,0.1126,0.1049,0.4291,0.1203,0.429,0.2186,0.996,0.616,0.199,0.4667,0.2202,0.5534,0.5765,0.5158,0.53,0.0805,0.2979,0.5448,0.4175,0.9724,0.9943,0.5501,0.8576,0.7534,0.9952,0.5168,0.9924,0.9847,0.9946,0.2648,0.1671,0.5357,0.9865,0.9958,0.7039,0.9938,0.503,0.1706,0.7947,0.5752,0.5543,0.5792,0.4628,0.865,0.4073,0.4061,0.8223,0.5666,0.7003,0.4297,0.4205,0.4021,0.5483,0.3897,0.9849,0.9857,0.1948,0.1006,0.2906,0.9949,0.3128,0.6219,0.5993,0.3775,0.5523,0.5335,0.5287,0.5236,0.5002,0.9707,0.5999,0.6345,0.5141,0.9871,0.4632,0.5653,0.5741,0.5921,0.4678,0.9669,0.1485,0.9904,0.6027,0.8704,0.5397,0.5878,0.9918,0.2683,0.7239,0.5332,0.2979,0.8719,0.4275,0.5001,0.993,0.9914,0.2057,0.8373,0.488,0.4804,0.5626,0.6173,0.2893,0.5544,0.3247,0.5415,0.6088,0.9921,0.5623,0.673,0.5422,0.608,0.2491,0.2497,0.5358,0.963,0.5796,0.5125,0.9872,0.0889,0.1152,0.5008,0.1189,0.7389,0.6333,0.5454,0.4932,0.384,0.527,0.1723,0.3707,0.6494,0.5256,0.905,0.1426,0.9919,0.3775,0.646,0.6041,0.6888,0.5407,0.9946,0.5116,0.7089,0.5461,0.9886,0.1534,0.1413,0.6248,0.9943,0.2144,0.5696,0.6925,0.8561,0.546,0.1787,0.1518,0.6469,0.2092,0.3912,0.4717,0.5795,0.169,0.5018,0.6063,0.7699,0.1858,0.6142,0.5751,0.1194,0.5139,0.4321,0.687,0.5336,0.9959,0.997,0.9929,0.7829,0.4973,0.9857,0.6556,0.1626,0.9958,0.2164,0.4656,0.1183,0.6079,0.1533,0.1846,0.5276,0.6925,0.9965,0.478,0.9913,0.9879,0.8158,0.2727,0.1246,0.5345,0.9864,0.5692,0.5497,0.4287,0.9936,0.593,0.6247,0.3629,0.3755,0.5957,0.6364,0.111,0.6648,0.2447,0.2964,0.4983,0.7564,0.3159,0.0561,0.4039,0.4202,0.4509,0.6682,0.1865,0.157,0.7468,0.5593,0.7526,0.7718,0.9961,0.9943,0.3419,0.9963,0.5634,0.6443,0.6693,0.6058,0.5821,0.0959,0.9969,0.5651,0.7278,0.6801,0.3661,0.988,0.755,0.1699,0.5916,0.1335,0.9657,0.7849,0.5063,0.3634,0.505,0.3753,0.1903,0.481,0.6026,0.5838,0.5019,0.9959,0.5936,0.9951,0.666,0.9955,0.7023,0.9927,0.9914,0.3632,0.5049,0.9905,0.684,0.6098,0.5625,0.4124,0.3674,0.4115,0.0689,0.163,0.3497,0.5794,0.9967,0.568,0.4199,0.6802,0.9937,0.663,0.9936,0.4753,0.5782,0.528,0.2178,0.9907,0.1274,0.5979,0.1631,0.1846,0.1677,0.8019,0.6118,0.3892,0.5116,0.9965,0.5416,0.2463,0.6356,0.6085,0.6066,0.9866,0.3802,0.0965,0.6136,0.7074,0.2293,0.6743,0.6519,0.507,0.5566,0.9879,0.2555,0.9947,0.2624,0.7765,0.9897,0.6096,0.0999,0.5711,0.4829,0.5475,0.1123,0.9941,0.5755,0.8091,0.2394,0.2691,0.5433,0.9954,0.5498,0.5786,0.2163,0.4916,0.1676,0.097,0.5806,0.619,0.1931,0.3752,0.5599,0.532,0.6712,0.6115,0.9943,0.4808,0.9952,0.6264,0.5444,0.4403,0.4672,0.583,0.9884,0.995,0.9952,0.4642,0.273,0.7084,0.533,0.5932,0.8365,0.5135,0.5397,0.1837,0.9841,0.8494,0.165,0.1727,0.9923,0.5883,0.2439,0.5556,0.6196,0.9925,0.7889,0.6363,0.266,0.1857,0.6165,0.526,0.652,0.2243,0.9839,0.8654,0.5424,0.9939,0.4906,0.9956,0.4287,0.6022,0.4611,0.9955,0.5872,0.8161,0.8044,0.6038,0.528,0.5897,0.9837,0.1826,0.0666,0.9967,0.4592,0.6782,0.9913,0.1357,0.7397,0.4765,0.5554,0.9961,0.0759,0.5067,0.178,0.2351,0.7723,0.3819,0.9976,0.6068,0.4425,0.2135,0.5424,0.6419,0.7373,0.6808,0.9919,0.3582,0.9781,0.0939,0.2865,0.9888,0.2601,0.9884,0.9883,0.588,0.9815,0.1642,0.6268,0.4136,0.9776,0.6248,0.9818,0.965,0.9875,0.5689,0.3964,0.4838,0.2762,0.9917,0.967,0.9951,0.5334,0.7872,0.4731,0.6146,0.9984,0.7141,0.4882,0.3848,0.9888,0.9939,0.9926,0.993,0.5633,0.7875,0.2281,0.9952,0.3757,0.0739,0.6543,0.537,0.9964,0.6694,0.489,0.9847,0.9944,0.8405,0.6126,0.7495,0.6502,0.7915,0.6119,0.208,0.3813,0.9915,0.5238,0.8979,0.3867,0.578,0.9601,0.7795,0.5228,0.6803,0.3002,0.6788,0.5738,0.9944,0.9969,0.9308,0.6342,0.5869,0.5591,0.9051,0.1699,0.2825,0.9956,0.5411,0.1302,0.5385,0.9956,0.995,0.604,0.6943,0.5329,0.5024,0.3014,0.3128,0.6673,0.653,0.5,0.2978,0.5101,0.5354,0.1927,0.8058,0.5533,0.2522,0.6027,0.6283,0.7281,0.2428,0.6039,0.2887,0.4959,0.2588,0.796,0.5842,0.9945,0.5512,0.49,0.4942,0.5209,0.6347,0.4476,0.5907,0.1272,0.0606,0.7061,0.6118,0.5933,0.8147,0.1708],"n_train":7153,"corte":"2025-01-01"};
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const C = {azul:"#2f5d8a",verde:"#3c8d5a",naranja:"#d9822b",rojo:"#c0392b",gris:"#b8b3a8",ink:"#1f2933",muted:"#6b7280",line:"#e5e1d8",morado:"#7a5aa6"};
+const ent = x => Math.round(x).toLocaleString("es-CO");
+const dec = (x, d = 2) => Number(x).toLocaleString("es-CO", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pc = (x, d = 1) => isFinite(x) ? dec(x * 100, d) + " %" : "—";
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function tx(p, x, y, s, a = {}) { const t = el("text", {x, y, ...a}, p); if (a.fill) t.style.fill = a.fill; t.textContent = s; return t; }
+const Y = M.y, P = M.p, N = Y.length, POS = Y.reduce((a, b) => a + b, 0), NEG = N - POS;
+$("cm-ntr").textContent = ent(M.n_train); $("cm-nte").textContent = ent(N);
+
+function conf(u) {
+  let vp = 0, fp = 0, fn = 0, vn = 0;
+  for (let i = 0; i < N; i++) { const pr = P[i] >= u; if (Y[i]) pr ? vp++ : fn++; else pr ? fp++ : vn++; }
+  const rec = vp / (vp + fn), esp = vn / (vn + fp), pre = vp / (vp + fp), vpn = vn / (vn + fn);
+  const f1 = 2 * pre * rec / (pre + rec), acc = (vp + vn) / N, bal = (rec + esp) / 2;
+  const mcc = (vp * vn - fp * fn) / Math.sqrt((vp + fp) * (vp + fn) * (vn + fp) * (vn + fn));
+  return {vp, fp, fn, vn, rec, esp, pre, vpn, f1: isFinite(f1) ? f1 : 0, acc, bal, mcc: isFinite(mcc) ? mcc : 0, fpr: 1 - esp};
+}
+// AUC (Mann–Whitney) y AP
+{ const idx = [...P.keys()].sort((a, b) => P[a] - P[b]); let r = 0, sumR = 0;
+  for (let i = 0; i < N;) { let j = i; while (j < N && P[idx[j]] === P[idx[i]]) j++; const rk = (i + j + 1) / 2; for (let k = i; k < j; k++) if (Y[idx[k]]) sumR += rk; i = j; }
+  const auc = (sumR - POS * (POS + 1) / 2) / (POS * NEG);
+  const d = [...P.keys()].sort((a, b) => P[b] - P[a]); let tp = 0, ap = 0;
+  d.forEach((k, i) => { if (Y[k]) { tp++; ap += tp / (i + 1); } }); ap /= POS;
+  $("cm-auc").textContent = dec(auc, 3); $("cm-ap").textContent = dec(ap, 3); }
+
+const US = Array.from({length: 99}, (_, i) => +((i + 1) / 100).toFixed(2)), TAB = US.map(conf);
+const iF1 = TAB.reduce((b, t, i) => t.f1 > TAB[b].f1 ? i : b, 0);
+const iJ = TAB.reduce((b, t, i) => (t.rec + t.esp) > (TAB[b].rec + TAB[b].esp) ? i : b, 0);
+const iR90 = TAB.reduce((b, t, i) => t.rec >= 0.9 ? i : b, 0);
+const PRE = [["0,50 (por defecto)", 0.5], [`Máximo F1 (${dec(US[iF1], 2)})`, US[iF1]], [`Máx. exactitud balanceada (${dec(US[iJ], 2)})`, US[iJ]], [`Recall ≥ 90 % (${dec(US[iR90], 2)})`, US[iR90]]];
+$("cm-presets").innerHTML = PRE.map(([t, u]) => `<button type="button" data-u="${u}">${t}</button>`).join("");
+const sl = $("cm-u");
+$("cm-presets").onclick = e => { const b = e.target.closest("button"); if (!b) return; sl.value = b.dataset.u; pintar(); };
+
+const fila = (n, d, tip) => `<b>${pc(n)}</b><small>${tip}</small>`;
+function pintar() {
+  const u = +sl.value, c = conf(u);
+  $("cm-uv").textContent = dec(u, 2);
+  const cel = (cl, n, nom, sig) => `<td class="c ${cl}"><small>${nom}</small><b>${ent(n)}</b><small>${pc(n / N)} del total · ${sig}</small></td>`;
+  $("cm-tabla").innerHTML = `
+    <thead><tr><th></th><th>Predicho: <b>con heridos</b></th><th>Predicho: <b>sin heridos</b></th><th>Total real</th><th>Métrica de la fila</th></tr></thead>
+    <tbody>
+      <tr><th class="rl">Real: con heridos</th>${cel("cm-vp", c.vp, "Verdaderos positivos (VP)", "ambulancia bien enviada")}${cel("cm-fn", c.fn, "Falsos negativos (FN)", "heridos sin ambulancia")}
+        <td class="tot">${ent(POS)}</td><td class="m">Recall (sensibilidad)<br>${fila(c.rec, 0, "VP / (VP + FN)")}</td></tr>
+      <tr><th class="rl">Real: sin heridos</th>${cel("cm-fp", c.fp, "Falsos positivos (FP)", "falsa alarma")}${cel("cm-vn", c.vn, "Verdaderos negativos (VN)", "bien descartado")}
+        <td class="tot">${ent(NEG)}</td><td class="m">Especificidad<br>${fila(c.esp, 0, "VN / (VN + FP)")}</td></tr>
+      <tr><th class="rl">Total predicho</th><td class="tot">${ent(c.vp + c.fp)}</td><td class="tot">${ent(c.fn + c.vn)}</td><td class="tot"><b>${ent(N)}</b></td><td></td></tr>
+      <tr><th class="rl">Métrica de la columna</th><td class="m">Precisión<br>${fila(c.pre, 0, "VP / (VP + FP)")}</td><td class="m">Valor predictivo negativo<br>${fila(c.vpn, 0, "VN / (VN + FN)")}</td><td></td><td></td></tr>
+      <tr class="glob"><td colspan="5"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div>Exactitud<br><b>${pc(c.acc)}</b><small>(VP + VN) / total</small></div>
+        <div>F1<br><b>${dec(c.f1, 3)}</b><small>media armónica de precisión y recall</small></div>
+        <div>Exactitud balanceada<br><b>${pc(c.bal)}</b><small>(recall + especificidad) / 2</small></div>
+        <div>Tasa de falsas alarmas<br><b>${pc(c.fpr)}</b><small>FP / (FP + VN)</small></div>
+        <div>MCC<br><b>${dec(c.mcc, 3)}</b><small>correlación de Matthews (−1 a 1)</small></div></div></td></tr>
+    </tbody>`;
+  $("cm-lectura").innerHTML = `Con umbral <b>${dec(u, 2)}</b>: de los ${ent(POS)} accidentes que sí tuvieron heridos, el modelo detecta <b>${ent(c.vp)}</b> (${pc(c.rec)}) y deja sin ambulancia a <b>${ent(c.fn)}</b>. De los ${ent(NEG)} sin heridos, descarta bien ${ent(c.vn)} y genera <b>${ent(c.fp)} falsas alarmas</b>. Cuando dice "con heridos", acierta el ${pc(c.pre)} de las veces.` +
+    (c.acc > 0 ? ` Ojo: responder siempre "con heridos" daría una exactitud de ${pc(POS / N)}.` : "");
+  curvas(u); hist(u);
+}
+// curvas de métricas
+const SER = [["Recall", "rec", C.verde], ["Especificidad", "esp", C.azul], ["Precisión", "pre", C.naranja], ["F1", "f1", C.morado], ["Exactitud", "acc", C.gris]];
+$("cm-ley").innerHTML = SER.map(([n, , c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("");
+const ml = 44, mt = 12, W = 520, H = 330, w = W - ml - 14, h = H - mt - 40, X = u => ml + w * u, YY = v => mt + h - h * v;
+function ejes(v, xl) { const g = el("g", {class: "eje"}, v);
+  for (let i = 0; i <= 5; i++) { const t = i / 5; el("line", {x1: ml, x2: ml + w, y1: YY(t), y2: YY(t)}, g); tx(g, ml - 6, YY(t) + 4, dec(t, 1), {"text-anchor": "end"}); tx(g, X(t), mt + h + 16, dec(t, 1), {"text-anchor": "middle"}); }
+  tx(v, ml + w / 2, mt + h + 34, xl, {"text-anchor": "middle", "font-size": 11, fill: C.muted}); }
+const vc = $("cm-curvas"); ejes(vc, "umbral");
+SER.forEach(([, k, c]) => el("polyline", {points: US.map((u, i) => `${X(u)},${YY(isFinite(TAB[i][k]) ? TAB[i][k] : 0)}`).join(" "), fill: "none", stroke: c, "stroke-width": 2.3}, vc));
+const lc = el("line", {y1: mt, y2: mt + h, stroke: C.rojo, "stroke-width": 2, "stroke-dasharray": "5 4"}, vc);
+const pts = SER.map(([, , c]) => el("circle", {r: 4.5, fill: c, stroke: "#fff", "stroke-width": 1.5}, vc));
+function curvas(u) { const c = conf(u); lc.setAttribute("x1", X(u)); lc.setAttribute("x2", X(u)); SER.forEach(([, k], i) => { pts[i].setAttribute("cx", X(u)); pts[i].setAttribute("cy", YY(isFinite(c[k]) ? c[k] : 0)); }); }
+// histograma de probabilidades por clase
+const vh = $("cm-hist"), B = 25, hp = Array(B).fill(0), hn = Array(B).fill(0);
+P.forEach((p, i) => { const b = Math.min(B - 1, Math.floor(p * B)); (Y[i] ? hp : hn)[b]++; });
+const fp_ = hp.map(v => v / POS), fn_ = hn.map(v => v / NEG), mx = Math.max(...fp_, ...fn_) * 1.1;
+{ const g = el("g", {class: "eje"}, vh);
+  for (let i = 0; i <= 5; i++) { const t = i / 5; tx(g, X(t), mt + h + 16, dec(t, 1), {"text-anchor": "middle"}); el("line", {x1: ml, x2: ml + w, y1: mt + h - h * t, y2: mt + h - h * t}, g); tx(g, ml - 6, mt + h - h * t + 4, pc(mx * t, 0), {"text-anchor": "end"}); }
+  tx(vh, ml + w / 2, mt + h + 34, "probabilidad de heridos que asigna el modelo", {"text-anchor": "middle", "font-size": 11, fill: C.muted});
+  const bw = w / B, Yh = v => mt + h - h * v / mx;
+  fn_.forEach((v, i) => el("rect", {x: ml + i * bw + 1, y: Yh(v), width: bw - 2, height: mt + h - Yh(v), fill: C.azul, "fill-opacity": .5}, vh));
+  fp_.forEach((v, i) => el("rect", {x: ml + i * bw + 1, y: Yh(v), width: bw - 2, height: mt + h - Yh(v), fill: C.verde, "fill-opacity": .5}, vh)); }
+const lh = el("line", {y1: mt, y2: mt + h, stroke: C.rojo, "stroke-width": 2.5}, vh);
+function hist(u) { lh.setAttribute("x1", X(u)); lh.setAttribute("x2", X(u)); }
+sl.oninput = pintar; pintar();
 }
 </script>
 </body>
